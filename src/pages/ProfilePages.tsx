@@ -44,8 +44,23 @@ export function AboutPage() {
 
 export function ResumePage() {
   return (
-    <EditorialPage title="Résumé" introduction="Education, experience, and technical work across machine learning, bioinformatics, data science, and software engineering.">
+    <EditorialPage title="Résumé" introduction="Open to work. Bring me a problem worth building for.">
       <div className="editorial-reading">
+        {resumeDocuments.length > 0 && (
+          <section className="editorial-section">
+            <h2>View my résumé</h2>
+            {resumeDocuments.map((document) => (
+              <div key={document.href} className="editorial-entry">
+                <h3>{document.title}</h3>
+                <p>{document.description}{document.size && ` · PDF, ${document.size}`}</p>
+                <div className="editorial-actions">
+                  <a className="button button--solid" href={document.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} PDF`}>View PDF <ArrowUpRight size={16} aria-hidden="true" /></a>
+                  <a className="button" href={document.href} download aria-label={`Download ${document.title} PDF`}>Download <Download size={16} aria-hidden="true" /></a>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
         <section className="editorial-section">
           <h2>Professional summary</h2>
           <h3>{profile.name}</h3>
@@ -54,24 +69,9 @@ export function ResumePage() {
           <p>{profile.course.title} · {profile.course.description}</p>
           <ul>{profile.skills.map(({ title, text }) => <li key={title}><strong>{title}</strong> · {text}</li>)}</ul>
         </section>
-        {resumeDocuments.length > 0 && (
-          <section className="editorial-section">
-            <h2>Résumé PDFs</h2>
-            {resumeDocuments.map((document) => (
-              <div key={document.href} className="editorial-entry">
-                <h3>{document.title}</h3>
-                <p>{document.description}{document.size && ` · PDF, ${document.size}`}</p>
-                <div className="editorial-actions">
-                  <a className="button" href={document.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} PDF`}>View PDF <ArrowUpRight size={16} aria-hidden="true" /></a>
-                  <a className="button" href={document.href} download aria-label={`Download ${document.title} PDF`}>Download <Download size={16} aria-hidden="true" /></a>
-                </div>
-              </div>
-            ))}
-          </section>
-        )}
         <div className="editorial-actions editorial-screen-only">
           <Link className="button button--solid" to="/projects">Explore projects</Link>
-          <Link className="button" to="/contact">Contact</Link>
+          <Link className="button" to="/contact">Let’s talk</Link>
         </div>
       </div>
     </EditorialPage>

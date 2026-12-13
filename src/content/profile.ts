@@ -40,4 +40,10 @@ export interface ResumeDocument {
   size?: string
 }
 
-export const resumeDocuments: readonly ResumeDocument[] = []
+export const resumeDocuments: readonly ResumeDocument[] = [
+  {
+    title: 'AI & Machine Learning Résumé',
+    description: 'Selected work in applied AI, machine learning, and the software that makes models useful.',
+    href: '/resume/piyush-madheshiya-ai-resume.pdf',
+  },
+]

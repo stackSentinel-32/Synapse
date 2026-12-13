@@ -135,3 +135,7 @@ The static release is configured for Vercel Hobby with Cloudflare Pages Free as 
 Publication uses a clean copy of the validated history that excludes the local design-reference image and uses the GitHub no-reply identity. The original workspace history and the original design file are retained locally.
 
 The sanitized main branch was pushed to the private stackSentinel-32/Synapse repository. The remote ref matched the local commit. Vercel and Cloudflare both presented sign-in screens, so no public URL has been verified. The build remains ready to import into a personal Vercel Hobby project.
+
+## Public résumé update
+
+Added the owner-supplied AI and machine learning résumé as a public PDF with approved contact details and certificate-backed Flipkart wording. The original remains private. The Résumé page leads with an open-to-work message and view and download links. TypeScript, ESLint, 86 tests and the production build passed.
