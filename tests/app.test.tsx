@@ -27,7 +27,7 @@ describe('Portfolio routing', () => {
   it.each([
     ['Home', 'Piyush Madheshiya'],
     ['About', 'About'],
-    ['Projects', 'Projects'],
+    ['Projects', "Things I've built."],
     ['Hackathons', 'Hackathons'],
     ['Research', 'Research'],
     ['Blog', 'Blog'],
@@ -44,7 +44,7 @@ describe('Portfolio routing', () => {
   })
 
   it.each([
-    ['/projects/sample-project', 'Project: sample-project'],
+    ['/projects/lifecheck-ai', 'LifeCheck AI'],
     ['/research/sample-note', 'Research: sample-note'],
     ['/blog/sample-post', 'Blog post: sample-post'],
   ])('resolves %s', (path, heading) => {
@@ -65,7 +65,7 @@ describe('Portfolio routing', () => {
 
 describe('Shared layout', () => {
   it.each([
-    ['/projects/sample-project', 'Projects'],
+    ['/projects/lifecheck-ai', 'Projects'],
     ['/research/sample-note', 'Research'],
     ['/blog/sample-post', 'Blog'],
   ])('marks the parent section active at %s', (path, parent) => {
@@ -120,7 +120,7 @@ describe('Shared layout', () => {
   })
 
   it('closes the mobile menu and focuses the main content after navigation', async () => {
-    renderAt('/projects/sample-project')
+    renderAt('/projects/lifecheck-ai')
     const user = userEvent.setup()
     const toggle = screen.getByRole('button', { name: 'Open menu' })
     await user.click(toggle)

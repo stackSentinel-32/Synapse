@@ -58,3 +58,28 @@ Chrome production preview checks passed at 360, 390, 768, 1024, 1440, and 1920 p
 Six screenshots are saved under the Git-ignored `artifacts/stage-02/` directory. Preview locally with `npm run preview` at http://localhost:4173.
 
 No Stage 02 blockers. The neutral placeholder remains until a separate portrait is approved. The Projects destination still contains the existing placeholder. Stages 03–09 are pending.
+
+## Stage 03 — Project library complete
+
+- Local `main` now contains approved Stage 02 at `a5fc828`. Stage 03 is available for review on `stage/03-project-library`.
+- The archive contains the 12 approved projects in order. Search matches names, descriptions and technologies. Search and domain filters share the URL. The existing neuron link destinations open the archive with the matching filter selected.
+- All 12 detail routes render from the same typed content. The archive uses four previews from the project repositories and simple schematics where there is no suitable preview.
+
+### Source review
+
+Checked the current individual READMEs for the ten confirmed repositories and recorded the repository URLs and preview paths in `src/content/projects.ts`. The LifeCheck AI entry uses the current groundwater, air quality and outdoor risk scope. The lncSignal-AD technology list was also checked against its dependency manifest. [LifeCheck AI README](https://github.com/stackSentinel-32/LifeCheckAi#readme) · [lncSignal-AD requirements](https://github.com/stackSentinel-32/lncRNA-Alzheimers-Biomarkers/blob/main/requirements.txt)
+
+Retentra appears in All only. Its public README was reachable, and its portfolio classification, technical details, and link are pending owner confirmation. SmartSweep uses the owner's Semester 5 report summary and distinguishes completed work from Semester 6 plans. Its repository URL is pending. Nexvanta's demo URL is documented in its README. Demo uptime was outside this check. [Nexvanta README](https://github.com/stackSentinel-32/Nexvanta#readme)
+
+### Validation
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | Passed |
+| `npm run lint` | Passed |
+| `npm test` | 54 passed, including all 28 existing scenarios |
+| `npm run build` | Passed, output in `dist` |
+
+Chrome checked the production preview at 360, 390, 768, and 1440 px with no horizontal overflow or console errors. Mobile touch filtering, neuron routing, direct refresh, browser history, combined search and filtering, reset, and the detail route passed. Five screenshots are saved under the Git-ignored `artifacts/stage-03/` directory.
+
+No Stage 03 blockers. Full case studies are pending Stage 04.

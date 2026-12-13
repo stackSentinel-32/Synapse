@@ -1,0 +1,138 @@
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter, useLocation } from 'react-router'
+import { afterEach, describe, expect, it } from 'vitest'
+import { App } from '../src/App'
+
+afterEach(cleanup)
+
+const approved = [
+  ['lifecheck-ai', 'LifeCheck AI'],
+  ['nexvanta', 'Nexvanta'],
+  ['lncsignal-ad', 'lncSignal-AD'],
+  ['retentra', 'Retentra'],
+  ['mediguide', 'MediGuide'],
+  ['variantscout', 'VariantScout'],
+  ['fragment-fuse', 'FragmentFuse'],
+  ['deepmedalign', 'DeepMedAlign'],
+  ['fraud-stream', 'FraudStream'],
+  ['movie-recommendation', 'Movie Search & Recommendation System'],
+  ['crop-yield', 'Crop Yield Prediction'],
+  ['smartsweep', 'SmartSweep'],
+]
+
+function CurrentUrl() {
+  const { pathname, search } = useLocation()
+  return <output aria-label="Current URL" role="none">{pathname + search}</output>
+}
+
+function renderAt(path = '/projects') {
+  render(<MemoryRouter initialEntries={[path]}><App /><CurrentUrl /></MemoryRouter>)
+}
+
+function projectNames() {
+  return screen.queryAllByRole('article').map((card) => within(card).getByRole('heading').textContent)
+}
+
+describe('Project archive', () => {
+  it('contains exactly the 12 approved projects in order', () => {
+    renderAt()
+
+    expect(projectNames()).toEqual(approved.map(([, name]) => name))
+    expect(screen.getByRole('status').textContent).toBe('12 projects')
+    expect(screen.getAllByRole('link', { name: /^View project:/ }).map((link) => link.getAttribute('href')))
+      .toEqual(approved.map(([slug]) => '/projects/' + slug))
+  })
+
+  it.each([
+    ['AI / ML', 'ai-ml', approved.map(([, name]) => name).filter((name) => name !== 'Retentra')],
+    ['Bioinformatics + ML', 'bioinformatics-ml', ['lncSignal-AD', 'VariantScout']],
+    ['Software', 'software', ['LifeCheck AI', 'Nexvanta', 'MediGuide', 'FraudStream']],
+    ['Robotics', 'robotics', ['SmartSweep']],
+  ])('filters %s and writes its domain to the URL', async (label, id, names) => {
+    renderAt()
+    const filter = screen.getByRole('button', { name: label })
+
+    await userEvent.click(filter)
+
+    expect(projectNames()).toEqual(names)
+    expect(filter.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByLabelText('Current URL').textContent).toBe('/projects?domain=' + id)
+  })
+
+  it.each([
+    ['nExVaNtA', ['Nexvanta']],
+    ['OUTDOOR CONDITIONS', ['LifeCheck AI']],
+    ['CountVectorizer', ['Movie Search & Recommendation System']],
+  ])('matches query %s across approved fields without regard to case', async (query, names) => {
+    renderAt()
+
+    await userEvent.type(screen.getByRole('searchbox'), query)
+
+    expect(projectNames()).toEqual(names)
+  })
+
+  it('hydrates combined search and filtering from the URL and can reset both', async () => {
+    renderAt('/projects?domain=software&q=lightgbm')
+
+    expect(projectNames()).toEqual(['LifeCheck AI', 'FraudStream'])
+    expect(screen.getByRole('button', { name: 'Software' }).getAttribute('aria-pressed')).toBe('true')
+    expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('lightgbm')
+    await userEvent.click(screen.getByRole('button', { name: 'Robotics' }))
+    expect(screen.getByRole('heading', { name: 'No matching projects' })).toBeTruthy()
+    expect(screen.getByLabelText('Current URL').textContent).toBe('/projects?domain=robotics&q=lightgbm')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
+    expect(projectNames()).toHaveLength(12)
+    expect(screen.getByLabelText('Current URL').textContent).toBe('/projects')
+  })
+
+  it('falls back to All for an invalid domain', () => {
+    renderAt('/projects?domain=research')
+
+    expect(screen.getByRole('button', { name: 'All' }).getAttribute('aria-pressed')).toBe('true')
+    expect(projectNames()).toHaveLength(12)
+  })
+
+  it('keeps unconfirmed repositories off their cards', () => {
+    renderAt()
+
+    for (const name of ['Retentra', 'SmartSweep']) {
+      expect(within(screen.getByRole('article', { name })).queryByRole('link', { name: /GitHub/ })).toBeNull()
+    }
+  })
+})
+
+describe('Project detail routes', () => {
+  it.each(approved)('renders /projects/%s with the approved title', (slug, name) => {
+    renderAt('/projects/' + slug)
+
+    expect(screen.getByRole('heading', { level: 1, name })).toBeTruthy()
+  })
+
+  it('shows sourced links and technology tags when supplied', () => {
+    renderAt('/projects/nexvanta')
+
+    expect(screen.getByRole('link', { name: 'GitHub repository' }).getAttribute('href'))
+      .toBe('https://github.com/stackSentinel-32/Nexvanta')
+    expect(screen.getByRole('link', { name: 'Documented demo' }).getAttribute('href'))
+      .toBe('https://stockrescue-production.up.railway.app/')
+    expect(screen.getByText('SimPy')).toBeTruthy()
+  })
+
+  it('renders an incomplete project without outbound links', () => {
+    renderAt('/projects/retentra')
+    const detail = within(screen.getByRole('main'))
+
+    expect(detail.getByText('Project details are pending confirmation.')).toBeTruthy()
+    expect(detail.getAllByRole('link')).toHaveLength(1)
+  })
+
+  it('recovers gracefully from an unknown slug', async () => {
+    renderAt('/projects/unknown-slug')
+    expect(screen.getByRole('heading', { name: 'Project not found' })).toBeTruthy()
+
+    await userEvent.click(screen.getByRole('link', { name: 'All projects' }))
+    expect(projectNames()).toHaveLength(12)
+  })
+})

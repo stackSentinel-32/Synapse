@@ -1,4 +1,6 @@
 import { HomePage } from './pages/HomePage'
+import { ProjectDetailPage } from './pages/ProjectDetailPage'
+import { ProjectsPage } from './pages/ProjectsPage'
 import { Route, Routes } from 'react-router'
 import { SiteLayout } from './components/layout/SiteLayout'
 import { DetailPage, NotFoundPage, SectionPage } from './pages/PortfolioPages'
@@ -9,8 +11,8 @@ export function App() {
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
         <Route path="about" element={<SectionPage title="About" />} />
-        <Route path="projects" element={<SectionPage title="Projects" />} />
-        <Route path="projects/:slug" element={<DetailPage title="Project" />} />
+        <Route path="projects" element={<ProjectsPage />} />
+        <Route path="projects/:slug" element={<ProjectDetailPage />} />
         <Route path="hackathons" element={<SectionPage title="Hackathons" />} />
         <Route path="research" element={<SectionPage title="Research" />} />
         <Route path="research/:slug" element={<DetailPage title="Research" />} />
