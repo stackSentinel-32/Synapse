@@ -1,20 +1,6 @@
-import { Link, useParams } from 'react-router'
+import { Link } from 'react-router'
 import { PageContainer } from '../components/layout/PageContainer'
 import { PageHeading } from '../components/ui/PageHeading'
-
-export function SectionPage({ title }: { title: string }) {
-  return (
-    <PageContainer className="placeholder-page">
-      <PageHeading title={title}>Content is coming in a later stage.</PageHeading>
-    </PageContainer>
-  )
-}
-
-export function DetailPage({ title }: { title: string }) {
-  const { slug } = useParams()
-
-  return <SectionPage title={`${title}: ${slug}`} />
-}
 
 export function NotFoundPage() {
   return (

@@ -112,3 +112,9 @@ TypeScript and 32 focused tests passed. Chrome checked the portrait and profile 
 Published three competition entries. The official Flipkart GRiD 8.0 certificate supports National Semi-Finalist on 25 September 2026. The public excerpt excludes the signature area. GridLock evidence supports Round 2 prototype participation, and FragmentFuse is documented as an Amazon ML Challenge project without a rank.
 
 Twenty focused tests and a production build passed. Chrome verified the certificate excerpt and mobile layout.
+
+## Stage 07 — Research notebook and engineering notes
+
+Added research summaries linked to three existing case studies, three separately labeled reading suggestions with original sources, and three source-backed engineering notes. No personal reading history was inferred. Unknown entries and drafts are excluded from public routes.
+
+TypeScript, 35 focused tests, and the production build passed. Chrome verified the notebook, paper, blog and article layouts at 390 px.

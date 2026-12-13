@@ -29,8 +29,8 @@ describe('Portfolio routing', () => {
     ['About', 'About me.'],
     ['Projects', "Things I've built."],
     ['Hackathons', 'Building under constraints.'],
-    ['Research', 'Research'],
-    ['Blog', 'Blog'],
+    ['Research', 'Questions worth exploring.'],
+    ['Blog', 'Notes from the process.'],
   ])('navigates to %s from the primary navigation', async (label, heading) => {
     renderAt('/missing')
     const user = userEvent.setup()
@@ -45,8 +45,8 @@ describe('Portfolio routing', () => {
 
   it.each([
     ['/projects/lifecheck-ai', 'LifeCheck AI'],
-    ['/research/sample-note', 'Research: sample-note'],
-    ['/blog/sample-post', 'Blog post: sample-post'],
+    ['/research/voxelmorph', 'VoxelMorph: A Learning Framework for Deformable Medical Image Registration'],
+    ['/blog/after-a-stockout', 'What happens after a product goes out of stock?'],
   ])('resolves %s', (path, heading) => {
     renderAt(path)
 
@@ -66,8 +66,8 @@ describe('Portfolio routing', () => {
 describe('Shared layout', () => {
   it.each([
     ['/projects/lifecheck-ai', 'Projects'],
-    ['/research/sample-note', 'Research'],
-    ['/blog/sample-post', 'Blog'],
+    ['/research/voxelmorph', 'Research'],
+    ['/blog/after-a-stockout', 'Blog'],
   ])('marks the parent section active at %s', (path, parent) => {
     renderAt(path)
     const navigation = within(screen.getByRole('navigation', { name: 'Primary' }))
