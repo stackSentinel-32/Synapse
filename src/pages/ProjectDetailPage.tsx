@@ -1,48 +1,139 @@
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { PageContainer } from '../components/layout/PageContainer'
 import { PageHeading } from '../components/ui/PageHeading'
+import { domains } from '../content/domains'
 import { projects } from '../content/projects'
 import './projects.css'
+import './project-article.css'
 
 export function ProjectDetailPage() {
   const { slug } = useParams()
-  const project = projects.find((entry) => entry.slug === slug)
+  const index = projects.findIndex((entry) => entry.slug === slug)
+  const project = projects[index]
+  const study = project?.caseStudy
+  const repository = study?.repository ?? project?.repository
+  const demo = study?.demoVerified ? project?.demo : undefined
+  const technologies = study?.technologies ?? project?.technologies ?? []
+  const domain = domains.find(({ id }) => id === project?.primaryDomain)
+  const previous = project && projects[index - 1]
+  const next = project && projects[index + 1]
+
+  useEffect(() => {
+    if (window.scrollY > 0) window.scrollTo(0, 0)
+  }, [slug])
+
+  function sourceUrl(path: string) {
+    return repository && study?.revision
+      ? `${repository}/blob/${study.revision}/${path}`
+      : undefined
+  }
 
   return (
     <PageContainer className="project-detail">
-      <Link className="text-link project-back" to="/projects">
-        <ArrowLeft size={16} aria-hidden="true" /> All projects
-      </Link>
-      <PageHeading title={project?.name ?? 'Project not found'}>
-        {project ? project.description ?? 'Project details are pending confirmation.' : 'This project is unavailable in the archive.'}
-      </PageHeading>
-      {project?.statusNote && <p className="project-note">{project.statusNote}</p>}
-      {project && project.technologies.length > 0 && (
-        <section className="project-stack" aria-labelledby="project-stack-title">
-          <h2 id="project-stack-title">Technologies</h2>
-          <ul className="technology-list">
-            {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-          </ul>
-        </section>
-      )}
-      {(project?.repository || project?.demo) && (
-        <div className="project-detail-actions">
-          {project.repository && (
-            <a className="button button--solid" href={project.repository} target="_blank" rel="noopener noreferrer">
-              GitHub repository <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+      <div className="project-article">
+        <Link className="text-link project-back" to="/projects">
+          <ArrowLeft size={16} aria-hidden="true" /> All projects
+        </Link>
+        <article aria-label={project?.name ?? 'Project not found'}>
+          <header className="article-header">
+            {project && <p className="project-domain">{domain?.label ?? 'Classification pending'}</p>}
+            <PageHeading title={project?.name ?? 'Project not found'}>
+              {project ? study?.summary ?? project.description ?? 'Project details are pending confirmation.' : 'This project is unavailable in the archive.'}
+            </PageHeading>
+            {technologies.length > 0 && (
+              <ul className="technology-list article-technologies" aria-label="Technologies">
+                {technologies.map((technology) => <li key={technology}>{technology}</li>)}
+              </ul>
+            )}
+            {(repository || demo) && (
+              <div className="project-detail-actions">
+                {repository && (
+                  <a className="button button--solid" href={repository} target="_blank" rel="noopener noreferrer">
+                    GitHub repository <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+                {demo && (
+                  <a className="button" href={demo} target="_blank" rel="noopener noreferrer">
+                    Live demo <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
+          </header>
+          {study?.evidenceNote && <p className="article-evidence">{study.evidenceNote}</p>}
+          {project?.thumbnail && (
+            <figure className="article-figure">
+              <img src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy" decoding="async" />
+              <figcaption>{project.thumbnail.alt}. Repository preview.</figcaption>
+            </figure>
           )}
-          {project.demo && (
-            <a className="button" href={project.demo} target="_blank" rel="noopener noreferrer">
-              Documented demo <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+          {study?.flow && (
+            <figure className="article-flow">
+              <figcaption>System flow</figcaption>
+              <ol>
+                {study.flow.map((step, position) => (
+                  <li key={step}>{position > 0 && <ArrowRight size={17} aria-hidden="true" />}{step}</li>
+                ))}
+              </ol>
+            </figure>
           )}
-        </div>
-      )}
-      {project?.thumbnail && (
-        <img className="project-detail-image" src={project.thumbnail.src} alt={project.thumbnail.alt} decoding="async" />
-      )}
+          {study?.metrics && study.metrics.length > 0 && (
+            <section className="article-section" aria-labelledby="results-title">
+              <h2 id="results-title">Reported results</h2>
+              <dl className="article-metrics">
+                {study.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <dt>{metric.label}</dt>
+                    <dd>
+                      <strong>{metric.value}</strong>
+                      <p>{metric.context}</p>
+                      <p>{metric.limitation}</p>
+                      {metric.sourcePath && sourceUrl(metric.sourcePath) && (
+                        <a href={sourceUrl(metric.sourcePath)} target="_blank" rel="noopener noreferrer" aria-label={`Source for ${metric.label}`}>Source</a>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+          {study?.sections.map(({ heading, paragraphs }) => (
+            <section key={heading} className="article-section">
+              <h2>{heading}</h2>
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </section>
+          ))}
+          {((study?.sources?.length ?? 0) > 0 || (project?.sources?.length ?? 0) > 0) && (
+            <section className="article-section article-sources" aria-labelledby="article-sources-title">
+              <h2 id="article-sources-title">Sources</h2>
+              <ul>
+                {study?.sources?.map(({ label, path }) => (
+                  <li key={path}><a href={sourceUrl(path)} target="_blank" rel="noopener noreferrer">{label}</a></li>
+                ))}
+                {project?.sources?.filter(({ url }) => !url).map(({ label }) => <li key={label}>{label}</li>)}
+              </ul>
+            </section>
+          )}
+        </article>
+        {(previous || next) && (
+          <nav className="article-pagination" aria-label="Project pagination">
+            {previous && (
+              <Link to={`/projects/${previous.slug}`} className="article-previous">
+                <span><ArrowLeft size={15} aria-hidden="true" /> Previous project</span>
+                {' '}{previous.name}
+              </Link>
+            )}
+            {next && (
+              <Link className="article-next" to={`/projects/${next.slug}`}>
+                <span>Next project <ArrowRight size={15} aria-hidden="true" /></span>
+                {' '}{next.name}
+              </Link>
+            )}
+          </nav>
+        )}
+      </div>
     </PageContainer>
   )
 }

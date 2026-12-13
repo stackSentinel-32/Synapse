@@ -83,3 +83,20 @@ Retentra appears in All only. Its public README was reachable, and its portfolio
 Chrome checked the production preview at 360, 390, 768, and 1440 px with no horizontal overflow or console errors. Mobile touch filtering, neuron routing, direct refresh, browser history, combined search and filtering, reset, and the detail route passed. Five screenshots are saved under the Git-ignored `artifacts/stage-03/` directory.
 
 No Stage 03 blockers. Full case studies are pending Stage 04.
+
+## Stage 04 — Technical case studies complete
+
+- Added one editorial template for all 12 routes with optional evidence notes, findings, source links, figures and previous/next navigation. The existing archive order, filters, homepage and neuron are preserved.
+- Completed 11 repository-backed articles, including Retentra at the previously supplied URL. SmartSweep is available as a limited case study from the owner's Semester 5 summary. Its full report and repository remain pending.
+- Recorded all 11 pinned revisions, source paths, metrics and evidence limits in [PROJECT_SOURCES.md](PROJECT_SOURCES.md). Retentra's archive classification remains pending. Nexvanta's documented demo was unreachable during the check and is referenced through its README.
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | Passed |
+| `npm run lint` | Passed |
+| `npm test` | 71 passed |
+| `npm run build` | Passed, output in `dist` |
+
+Chrome verified all 12 desktop articles at 1440 px and four representative articles at 390 px, including long and short content. Direct refresh, keyboard pagination, unknown routes, image descriptions and internal navigation passed with zero console errors or horizontal overflow. The 16 screenshots are under the Git-ignored `artifacts/stage-04/` directory.
+
+Approved Stage 03 is on local `main` at `fa4e15b`. Stage 04 is available on `stage/04-project-case-studies` for review. Stages 05–09 are pending.

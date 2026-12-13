@@ -1,16 +1,18 @@
+import { caseStudies } from './caseStudies'
+import type { CaseStudy } from './caseStudyTypes'
 import type { DomainId } from './domains'
 
 export type ProjectDomain = Exclude<DomainId, 'research'>
 
 export interface Project {
+  caseStudy?: CaseStudy
   slug: string
   name: string
   description?: string
-  statusNote?: string
   primaryDomain?: ProjectDomain
   additionalDomains: readonly ProjectDomain[]
   technologies: readonly string[]
-  thumbnail?: { src: string; alt: string; sourcePath: string }
+  thumbnail?: { src: string; alt: string; sourcePath: string; width: number; height: number }
   repository?: string
   demo?: string
   sources?: readonly { label: string; url?: string }[]
@@ -20,7 +22,7 @@ export interface Project {
 
 const github = 'https://github.com/stackSentinel-32/'
 
-export const projects: readonly Project[] = [
+const catalog = [
   {
     slug: "lifecheck-ai",
     name: "LifeCheck AI",
@@ -33,6 +35,8 @@ export const projects: readonly Project[] = [
       src: '/images/projects/lifecheck-ai.png',
       alt: "Environmental risk map in LifeCheck AI",
       sourcePath: 'lifecheckai/screenshots/risk-map.png',
+      width: 1024,
+      height: 521,
     },
     order: 1,
     verification: 'readme',
@@ -49,6 +53,8 @@ export const projects: readonly Project[] = [
       src: '/images/projects/nexvanta.png',
       alt: "Inventory intelligence view in Nexvanta",
       sourcePath: 'docs/screenshots/02_inventory.png',
+      width: 1440,
+      height: 900,
     },
     demo: 'https://stockrescue-production.up.railway.app/',
     order: 2,
@@ -66,6 +72,8 @@ export const projects: readonly Project[] = [
       src: '/images/projects/lncsignal-ad.png',
       alt: "Overview of the lncSignal-AD research dashboard",
       sourcePath: 'docs/dashboard_overview.png',
+      width: 1422,
+      height: 884,
     },
     order: 3,
     sources: [{ label: 'Dependency manifest', url: github + 'lncRNA-Alzheimers-Biomarkers/blob/main/requirements.txt' }],
@@ -124,6 +132,8 @@ export const projects: readonly Project[] = [
       src: '/images/projects/deepmedalign.png',
       alt: "Quality-control visualization from DeepMedAlign",
       sourcePath: 'results/figures/qc_dashboard.png',
+      width: 3179,
+      height: 2163,
     },
     order: 8,
     verification: 'readme',
@@ -165,7 +175,6 @@ export const projects: readonly Project[] = [
     slug: "smartsweep",
     name: "SmartSweep",
     description: "Vision-guided cleaning system for rooftop solar panels.",
-    statusNote: "The first condition classifier was trained and evaluated, electrical signatures were simulated, and the system was designed. Full prototype integration, firmware, server and YOLO-based localization were planned for Semester 6.",
     primaryDomain: 'robotics',
     additionalDomains: ["ai-ml"],
     technologies: ["ESP32","ESP32-CAM","MobileNetV2","EfficientNet-Lite4","SVM","MQTT"],
@@ -173,4 +182,11 @@ export const projects: readonly Project[] = [
     order: 12,
     verification: 'owner-summary',
   },
-]
+] as const satisfies readonly Project[]
+
+export type ProjectSlug = typeof catalog[number]['slug']
+
+export const projects: readonly Project[] = catalog.map((project) => ({
+  ...project,
+  caseStudy: caseStudies[project.slug],
+}))

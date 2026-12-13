@@ -115,17 +115,18 @@ describe('Project detail routes', () => {
 
     expect(screen.getByRole('link', { name: 'GitHub repository' }).getAttribute('href'))
       .toBe('https://github.com/stackSentinel-32/Nexvanta')
-    expect(screen.getByRole('link', { name: 'Documented demo' }).getAttribute('href'))
-      .toBe('https://stockrescue-production.up.railway.app/')
+    expect(screen.queryByRole('link', { name: 'Live demo' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Project README and documented demo' }).getAttribute('href'))
+      .toBe('https://github.com/stackSentinel-32/Nexvanta/blob/e95d6d0563830d187ce78c285662d1c5c92e0f9e/README.md')
     expect(screen.getByText('SimPy')).toBeTruthy()
   })
 
   it('renders an incomplete project without outbound links', () => {
-    renderAt('/projects/retentra')
+    renderAt('/projects/smartsweep')
     const detail = within(screen.getByRole('main'))
 
-    expect(detail.getByText('Project details are pending confirmation.')).toBeTruthy()
-    expect(detail.getAllByRole('link')).toHaveLength(1)
+    expect(detail.getByText(/complete report and repository URL are pending/)).toBeTruthy()
+    expect(detail.getAllByRole('link').filter((link) => link.hasAttribute('target'))).toHaveLength(0)
   })
 
   it('recovers gracefully from an unknown slug', async () => {
