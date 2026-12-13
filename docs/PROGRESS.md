@@ -106,3 +106,9 @@ Approved Stage 03 is on local `main` at `fa4e15b`. Stage 04 is available on `sta
 Integrated the owner's portrait as a compact metadata-free WebP. Added About, a print-friendly résumé summary, and Contact with public email and profiles. Five résumé originals were preserved privately because they include contact details outside the approved public set. No originals appear in the build.
 
 TypeScript and 32 focused tests passed. Chrome checked the portrait and profile pages at 390 and 1440 px without overflow or console errors.
+
+## Stage 06 — Competitions and achievements
+
+Published three competition entries. The official Flipkart GRiD 8.0 certificate supports National Semi-Finalist on 25 September 2026. The public excerpt excludes the signature area. GridLock evidence supports Round 2 prototype participation, and FragmentFuse is documented as an Amazon ML Challenge project without a rank.
+
+Twenty focused tests and a production build passed. Chrome verified the certificate excerpt and mobile layout.

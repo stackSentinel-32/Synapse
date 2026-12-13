@@ -89,3 +89,6 @@
   .site-header, .site-footer, .skip-link, .editorial-screen-only { display: none; }
   .editorial-page { padding-block: 0; }
 }
+.editorial-figure { margin: var(--space-4) 0 0; }
+.editorial-figure img { border: 1px solid var(--color-border); border-radius: var(--radius-control); }
+.editorial-figure figcaption { margin-block-start: var(--space-2); color: var(--color-secondary); font-size: var(--text-small); }

@@ -28,7 +28,7 @@ describe('Portfolio routing', () => {
     ['Home', 'Piyush Madheshiya'],
     ['About', 'About me.'],
     ['Projects', "Things I've built."],
-    ['Hackathons', 'Hackathons'],
+    ['Hackathons', 'Building under constraints.'],
     ['Research', 'Research'],
     ['Blog', 'Blog'],
   ])('navigates to %s from the primary navigation', async (label, heading) => {

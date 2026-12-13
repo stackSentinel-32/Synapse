@@ -1,3 +1,4 @@
+import { HackathonsPage } from './pages/HackathonsPage'
 import { AboutPage, ContactPage, ResumePage } from './pages/ProfilePages'
 import { HomePage } from './pages/HomePage'
 import { ProjectDetailPage } from './pages/ProjectDetailPage'
@@ -14,7 +15,7 @@ export function App() {
         <Route path="about" element={<AboutPage />} />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="projects/:slug" element={<ProjectDetailPage />} />
-        <Route path="hackathons" element={<SectionPage title="Hackathons" />} />
+        <Route path="hackathons" element={<HackathonsPage />} />
         <Route path="research" element={<SectionPage title="Research" />} />
         <Route path="research/:slug" element={<DetailPage title="Research" />} />
         <Route path="blog" element={<SectionPage title="Blog" />} />
