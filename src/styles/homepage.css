@@ -345,3 +345,7 @@
 }
 
 .home-portrait img { object-position: center 32%; }
+
+@media (max-width: 22rem) {
+  .neuron-link strong { font-size: 0.625rem; }
+}

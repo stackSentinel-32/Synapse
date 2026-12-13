@@ -41,7 +41,7 @@ Preview the build with `npm run preview` at http://localhost:4173. No Stage 01 b
 
 ## Stage 02 — Homepage and interactive neuron complete
 
-- Used the approved [homepage reference](references/homepage.png) for the two-column composition, asymmetrical portrait frame, sage palette, and branching illustration. The shared header and footer are retained.
+- Used the approved homepage reference kept in the local workspace for the two-column composition, asymmetrical portrait frame, sage palette, and branching illustration. The shared header and footer are retained.
 - Added an editorial introduction and a neutral monogram portrait placeholder. The portrait source, education, and interests are centralized in `src/content/profile.ts`.
 - Built the neuron from hand-drawn SVG paths. Five real links highlight their corresponding branches and endpoints on hover or keyboard focus. Domain identifiers and destinations are centralized in `src/content/domains.ts` for reuse. The project links preserve their filter queries.
 - Stage 01 was approved and fast-forwarded into local `main` at `4e7e325`. Stage 02 changes are available for review on `stage/02-homepage-neuron`.
@@ -118,3 +118,12 @@ Twenty focused tests and a production build passed. Chrome verified the certific
 Added research summaries linked to three existing case studies, three separately labeled reading suggestions with original sources, and three source-backed engineering notes. No personal reading history was inferred. Unknown entries and drafts are excluded from public routes.
 
 TypeScript, 35 focused tests, and the production build passed. Chrome verified the notebook, paper, blog and article layouts at 390 px.
+
+## Stage 08 — Release quality gate passed
+
+- Retentra is classified as AI / ML from the pinned churn-model repository. The SmartSweep case study uses the supplied report's Table 7 and software architecture, with no private report or records published.
+- Added route-specific build metadata, structured profile data, sitemap, robots rules, and a branded preview. An explicit production origin or provider-provided production origin enables indexing.
+- Clean install, TypeScript, ESLint, all 86 tests, and the production build passed. npm reported zero dependency vulnerabilities.
+- Chrome covered all 26 public routes plus the not-found route and representative layouts at 320, 360, 390, 768, 1024, 1280, 1440 and 1920 px. The visual review included every case study. Neuron destinations, filtering, search, browser history, direct refresh, and the mobile menu passed. Axe reported no violations under the selected WCAG tags on ten sampled views.
+- Local Lighthouse mobile lab run with a test production origin scored 100 in Performance, Accessibility, Best Practices and SEO. LCP was 0.76 s, CLS 0.0005, and homepage transfer 239 KB. The production JavaScript is about 109 KB gzip. These are local measurements.
+- Final screenshots and the Lighthouse report are under the ignored artifacts/final directory. The privacy scan confirmed that raw owner files, original résumés, and the design reference are outside the build.

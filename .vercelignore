@@ -1,0 +1,7 @@
+_owner_inputs/
+artifacts/
+docs/references/homepage.png
+node_modules/
+dist/
+.git/
+.env*

@@ -227,15 +227,6 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   },
   "retentra": {
     "revision": "234f3d14e58f282d1239dfd050b41e6ee49c0026",
-    "repository": "https://github.com/stackSentinel-32/Retentra",
-    "summary": "Telecom churn and retention campaign proof of concept. The project evaluates a churn model and a contact policy on a frozen holdout.",
-    "technologies": [
-      "Python",
-      "pandas",
-      "scikit-learn",
-      "XGBoost",
-      "PyArrow"
-    ],
     "evidenceNote": "Campaign figures are conditional projections based on the selected policy and assumptions about intervention effects.",
     "flow": [
       "Integrity audit",
@@ -663,37 +654,43 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
     ]
   },
   "smartsweep": {
-    "evidenceNote": "The evidence here comes from the owner’s Semester 5 report summary. The complete report and repository URL are pending.",
+    "evidenceNote": "The Semester 5 report documents classifier evaluation, electrical simulations, and system design. The repository and evidence of physical integration remain unavailable.",
     "flow": [
-      "Camera condition classifier",
-      "Simulated electrical checks",
-      "ESP32 communication design"
+      "ESP32-CAM photos via HTTP",
+      "Laptop classifier and decision logic",
+      "ESP32 telemetry and commands via MQTT"
     ],
     "metrics": [
       {
         "label": "Unseen photo classification accuracy",
         "value": "84.8%",
-        "context": "Reported in the owner’s Semester 5 summary for the first condition classifier.",
-        "limitation": "The complete report, evaluation split details and per-class results were unavailable for review."
+        "context": "Semester 5 report, Table 7. Nested cross-validation over 751 photos returned 84.8% ± 2.0% accuracy and 0.848 macro F1.",
+        "limitation": "The scores come from held-out folds of the image collection. They do not establish performance on the proposed camera or an integrated prototype."
       }
     ],
     "sections": [
       {
+        "heading": "Why combine vision and electrical sensing?",
+        "paragraphs": [
+          "Rooftop solar panels can lose output for several reasons, only some of which justify cleaning. The design combines a camera view with panel electrical readings and light measurements. A rail-mounted cleaning assembly and cover were designed around a small demonstration panel."
+        ]
+      },
+      {
         "heading": "Completed in Semester 5",
         "paragraphs": [
-          "The team trained and evaluated a classifier that combines image features from MobileNetV2 and EfficientNet-Lite4 with an SVM. This work evaluated a condition-recognition component for rooftop solar panels."
+          "The first condition classifier distinguished clean, dusty, bird-dropping and damaged panels. Preprocessed photographs were represented using MobileNetV2 and EfficientNet-Lite4 features and classified with an SVM. Nested cross-validation kept grouped duplicates together. Dust and bird droppings were the most frequently confused pair."
         ]
       },
       {
         "heading": "Simulated and designed",
         "paragraphs": [
-          "Electrical signatures were simulated separately. The communication architecture was designed around ESP32 and ESP32-CAM, with MQTT in the proposed system."
+          "The report simulates current–voltage and power–voltage signatures under different surface conditions. The proposed ESP32 controller handles telemetry and local safety rules. A separate ESP32-CAM sends photos by HTTP to a laptop that handles inference and decisions. Controller communication uses MQTT. This is the documented architecture, independent of an operational prototype."
         ]
       },
       {
         "heading": "Planned integration",
         "paragraphs": [
-          "Full hardware integration, firmware, the server and YOLO-based localization were planned for Semester 6. The evidence covers a trained classifier, simulations and a system design. An integrated physical robot remains unverified."
+          "Firmware, laptop server, app, physical integration and YOLO-based localization were planned for Semester 6. The classifier identifies a condition in a photo. A separate detector would be needed to locate a spot on the panel."
         ]
       }
     ]

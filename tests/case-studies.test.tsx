@@ -63,14 +63,14 @@ describe('Technical case studies', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'lncSignal-AD' })).toBeTruthy()
   })
 
-  it('ends navigation at SmartSweep and attributes the owner-reported result', () => {
+  it('ends navigation at SmartSweep and attributes the report-backed result', () => {
     renderArticle('smartsweep')
     const pagination = within(screen.getByRole('navigation', { name: 'Project pagination' }))
 
     expect(pagination.getByRole('link', { name: 'Previous project Crop Yield Prediction' })).toBeTruthy()
     expect(pagination.queryByRole('link', { name: /next project/i })).toBeNull()
     expect(screen.getByText('84.8%')).toBeTruthy()
-    expect(screen.getByText(/complete report and repository URL are pending/)).toBeTruthy()
+    expect(screen.getByText(/repository and evidence of physical integration remain unavailable/)).toBeTruthy()
   })
 
   it('shows recovery navigation only for an unknown project slug', () => {

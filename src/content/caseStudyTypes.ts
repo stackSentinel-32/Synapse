@@ -1,9 +1,6 @@
 export interface CaseStudy {
   revision?: string
-  repository?: string
   demoVerified?: boolean
-  summary?: string
-  technologies?: readonly string[]
   evidenceNote?: string
   flow?: readonly string[]
   sections: readonly {

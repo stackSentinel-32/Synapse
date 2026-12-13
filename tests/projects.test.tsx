@@ -45,7 +45,7 @@ describe('Project archive', () => {
   })
 
   it.each([
-    ['AI / ML', 'ai-ml', approved.map(([, name]) => name).filter((name) => name !== 'Retentra')],
+    ['AI / ML', 'ai-ml', approved.map(([, name]) => name)],
     ['Bioinformatics + ML', 'bioinformatics-ml', ['lncSignal-AD', 'VariantScout']],
     ['Software', 'software', ['LifeCheck AI', 'Nexvanta', 'MediGuide', 'FraudStream']],
     ['Robotics', 'robotics', ['SmartSweep']],
@@ -97,7 +97,7 @@ describe('Project archive', () => {
   it('keeps unconfirmed repositories off their cards', () => {
     renderAt()
 
-    for (const name of ['Retentra', 'SmartSweep']) {
+    for (const name of ['SmartSweep']) {
       expect(within(screen.getByRole('article', { name })).queryByRole('link', { name: /GitHub/ })).toBeNull()
     }
   })
@@ -125,7 +125,7 @@ describe('Project detail routes', () => {
     renderAt('/projects/smartsweep')
     const detail = within(screen.getByRole('main'))
 
-    expect(detail.getByText(/complete report and repository URL are pending/)).toBeTruthy()
+    expect(detail.getByText(/repository and evidence of physical integration remain unavailable/)).toBeTruthy()
     expect(detail.getAllByRole('link').filter((link) => link.hasAttribute('target'))).toHaveLength(0)
   })
 

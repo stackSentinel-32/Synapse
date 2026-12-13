@@ -375,3 +375,8 @@ button {
     --duration-normal: 0ms;
   }
 }
+
+@media (max-width: 22rem) {
+  .wordmark-brand { display: none; }
+  .header-row { gap: var(--space-2); }
+}

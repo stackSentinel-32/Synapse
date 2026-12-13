@@ -1,32 +1,24 @@
 # PIYUSH — SYNAPSE
 
-Synapse is the personal portfolio of Piyush Madheshiya, an Electronics and Communication Engineering undergraduate at IIITDM Jabalpur. It is a static site built with React, TypeScript, Vite, React Router, Lucide React, and custom CSS. ESLint, Vitest, and React Testing Library support local validation.
+The engineering portfolio of Piyush Madheshiya, an Electronics and Communication Engineering undergraduate at IIITDM Jabalpur. It includes a searchable project archive, case studies, competitions, a research notebook, engineering notes, and a professional summary.
 
-## Local setup
+The static frontend uses React, TypeScript, Vite, React Router, Lucide React, and custom CSS. Icons and fonts needed to render the site are served locally.
 
-Use Node.js 24 and npm. From the repository root, run:
+## Develop and test
+
+Requires Node.js 24 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:5173.
+Open [localhost:5173](http://localhost:5173). Run `npm run typecheck`, `npm run lint`, and `npm test` for checks. Run `npm run build` to generate `dist`, then `npm run preview` to inspect it at [localhost:4173](http://localhost:4173).
 
-| Command | Purpose |
-| --- | --- |
-| `npm ci` | Install dependencies from the lockfile |
-| `npm run dev` | Start the Vite development server |
-| `npm run typecheck` | Run strict TypeScript checks |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the Vitest smoke suite |
-| `npm run build` | Generate the static site in `dist` |
-| `npm run preview` | Preview the production build locally |
+## Maintain content
 
-## Hosting
+Edit the typed records in `src/content/`. [Content guide](docs/CONTENT_GUIDE.md) · [Project sources](docs/PROJECT_SOURCES.md) · [Progress](docs/PROGRESS.md)
 
-Vercel Hobby is the primary target. The Vite framework preset, build command, output directory, and SPA rewrite are defined in `vercel.json`. No environment variables are required. [Vercel SPA rewrite guidance](https://vercel.com/kb/guide/why-is-my-deployed-project-giving-404)
+## Free hosting
 
-Cloudflare Pages is the alternative. Use `npm run build` and publish `dist`. Pages serves the SPA entry point for deep links by default when the output has no top-level `404.html`. [Cloudflare Pages serving behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/)
-
-The intended production branch is `main`. See [the roadmap](docs/ROADMAP.md) and [current progress](docs/PROGRESS.md).
+Use Vercel Hobby with a personal account, Vite preset, and production branch `main`. The [configuration](vercel.json) specifies a clean install, the static build, output and deep-link handling. Cloudflare Pages Free supports the same output with its SPA fallback. The build emits route-specific HTML metadata and a sitemap when given a confirmed production origin. Preview builds suppress indexing. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)

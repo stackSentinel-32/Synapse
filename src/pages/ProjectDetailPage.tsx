@@ -1,5 +1,4 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { PageContainer } from '../components/layout/PageContainer'
 import { PageHeading } from '../components/ui/PageHeading'
@@ -13,16 +12,12 @@ export function ProjectDetailPage() {
   const index = projects.findIndex((entry) => entry.slug === slug)
   const project = projects[index]
   const study = project?.caseStudy
-  const repository = study?.repository ?? project?.repository
+  const repository = project?.repository
   const demo = study?.demoVerified ? project?.demo : undefined
-  const technologies = study?.technologies ?? project?.technologies ?? []
+  const technologies = project?.technologies ?? []
   const domain = domains.find(({ id }) => id === project?.primaryDomain)
   const previous = project && projects[index - 1]
   const next = project && projects[index + 1]
-
-  useEffect(() => {
-    if (window.scrollY > 0) window.scrollTo(0, 0)
-  }, [slug])
 
   function sourceUrl(path: string) {
     return repository && study?.revision
@@ -40,7 +35,7 @@ export function ProjectDetailPage() {
           <header className="article-header">
             {project && <p className="project-domain">{domain?.label ?? 'Classification pending'}</p>}
             <PageHeading title={project?.name ?? 'Project not found'}>
-              {project ? study?.summary ?? project.description ?? 'Project details are pending confirmation.' : 'This project is unavailable in the archive.'}
+              {project ? project.description ?? 'Project details are pending confirmation.' : 'This project is unavailable in the archive.'}
             </PageHeading>
             {technologies.length > 0 && (
               <ul className="technology-list article-technologies" aria-label="Technologies">

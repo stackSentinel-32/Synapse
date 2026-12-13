@@ -1,4 +1,4 @@
-import { caseStudies } from './caseStudies'
+import { caseStudies } from './caseStudies.ts'
 import type { CaseStudy } from './caseStudyTypes'
 import type { DomainId } from './domains'
 
@@ -82,10 +82,13 @@ const catalog = [
   {
     slug: "retentra",
     name: "Retentra",
+    description: "Telecom churn and retention campaign proof of concept with a frozen holdout evaluation.",
+    primaryDomain: 'ai-ml',
     additionalDomains: [],
-    technologies: [],
+    technologies: ["Python","pandas","scikit-learn","XGBoost","PyArrow"],
+    repository: github + 'Retentra',
     order: 4,
-    verification: 'pending',
+    verification: 'readme',
   },
   {
     slug: "mediguide",
@@ -178,7 +181,7 @@ const catalog = [
     primaryDomain: 'robotics',
     additionalDomains: ["ai-ml"],
     technologies: ["ESP32","ESP32-CAM","MobileNetV2","EfficientNet-Lite4","SVM","MQTT"],
-    sources: [{ label: 'Semester 5 project report, summarized by the owner' }],
+    sources: [{ label: 'SmartSweep Semester 5 report, software architecture and Table 7' }],
     order: 12,
     verification: 'owner-summary',
   },
