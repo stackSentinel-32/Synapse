@@ -23,14 +23,14 @@ it('shows the verified profile and describes GCI World as an online course', () 
   expect(page.getByText(/HackByte MLH Event Lead/)).toBeTruthy()
 })
 
-it('shows the public résumé with matching view and download links', () => {
+it('shows the public résumé with a Drive viewer and direct download', () => {
   const page = open('/resume')
   expect(page.getByRole('heading', { name: 'Professional summary' })).toBeTruthy()
   expect(page.getByText(/Open to work/)).toBeTruthy()
   const view = page.getByRole('link', { name: 'View AI & Machine Learning Résumé PDF' })
   const download = page.getByRole('link', { name: 'Download AI & Machine Learning Résumé PDF' })
-  expect(view.getAttribute('href')).toBe('/resume/piyush-madheshiya-ai-resume.pdf')
-  expect(download.getAttribute('href')).toBe(view.getAttribute('href'))
+  expect(view.getAttribute('href')).toBe('https://drive.google.com/file/d/1mjeXacMLRwjW_cmnweTjDWH-sAJdjr1R/view?usp=sharing')
+  expect(download.getAttribute('href')).toBe('/resume/piyush-madheshiya-ai-resume.pdf')
   expect(download.hasAttribute('download')).toBe(true)
   expect(page.getByRole('link', { name: 'Explore projects' }).getAttribute('href')).toBe('/projects')
 })

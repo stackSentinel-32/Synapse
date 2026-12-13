@@ -37,6 +37,7 @@ export interface ResumeDocument {
   title: string
   description: string
   href: string
+  viewHref?: string
   size?: string
 }
 
@@ -45,5 +46,6 @@ export const resumeDocuments: readonly ResumeDocument[] = [
     title: 'AI & Machine Learning Résumé',
     description: 'Selected work in applied AI, machine learning, and the software that makes models useful.',
     href: '/resume/piyush-madheshiya-ai-resume.pdf',
+    viewHref: 'https://drive.google.com/file/d/1mjeXacMLRwjW_cmnweTjDWH-sAJdjr1R/view?usp=sharing',
   },
 ]

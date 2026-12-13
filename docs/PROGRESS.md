@@ -139,3 +139,5 @@ The sanitized main branch was pushed to the private stackSentinel-32/Synapse rep
 ## Public résumé update
 
 Added the owner-supplied AI and machine learning résumé as a public PDF with approved contact details and certificate-backed Flipkart wording. The original remains private. The Résumé page leads with an open-to-work message and view and download links. TypeScript, ESLint, 86 tests and the production build passed.
+
+The résumé viewer uses the owner's Google Drive link. The direct PDF download remains available. Profile tests, TypeScript and the production build passed.
