@@ -54,7 +54,10 @@ export function ResumePage() {
                 <h3>{document.title}</h3>
                 <p>{document.description}{document.size && ` · PDF, ${document.size}`}</p>
                 <div className="editorial-actions">
-                  <a className="button button--solid" href={document.viewHref ?? document.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} PDF`}>View PDF <ArrowUpRight size={16} aria-hidden="true" /></a>
+                  {document.viewHref && (
+                    <a className="button button--solid" href={document.viewHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} on Google Drive`}>View on Google Drive <ArrowUpRight size={16} aria-hidden="true" /></a>
+                  )}
+                  <a className={document.viewHref ? 'button' : 'button button--solid'} href={document.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} PDF`}>View PDF <ArrowUpRight size={16} aria-hidden="true" /></a>
                   <a className="button" href={document.href} download aria-label={`Download ${document.title} PDF`}>Download <Download size={16} aria-hidden="true" /></a>
                 </div>
               </div>
