@@ -127,3 +127,9 @@ TypeScript, 35 focused tests, and the production build passed. Chrome verified t
 - Chrome covered all 26 public routes plus the not-found route and representative layouts at 320, 360, 390, 768, 1024, 1280, 1440 and 1920 px. The visual review included every case study. Neuron destinations, filtering, search, browser history, direct refresh, and the mobile menu passed. Axe reported no violations under the selected WCAG tags on ten sampled views.
 - Local Lighthouse mobile lab run with a test production origin scored 100 in Performance, Accessibility, Best Practices and SEO. LCP was 0.76 s, CLS 0.0005, and homepage transfer 239 KB. The production JavaScript is about 109 KB gzip. These are local measurements.
 - Final screenshots and the Lighthouse report are under the ignored artifacts/final directory. The privacy scan confirmed that raw owner files, original résumés, and the design reference are outside the build.
+
+## Stage 09 — Release prepared
+
+The static release is configured for Vercel Hobby with Cloudflare Pages Free as a fallback. Use a personal account, main, npm ci, npm run build, and dist. Preview builds use noindex. The public hostname is confirmed only after the provider serves the production deployment.
+
+Publication uses a clean copy of the validated history that excludes the local design-reference image and uses the GitHub no-reply identity. The original workspace history and the original design file are retained locally.
