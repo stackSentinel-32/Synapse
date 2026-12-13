@@ -133,3 +133,5 @@ TypeScript, 35 focused tests, and the production build passed. Chrome verified t
 The static release is configured for Vercel Hobby with Cloudflare Pages Free as a fallback. Use a personal account, main, npm ci, npm run build, and dist. Preview builds use noindex. The public hostname is confirmed only after the provider serves the production deployment.
 
 Publication uses a clean copy of the validated history that excludes the local design-reference image and uses the GitHub no-reply identity. The original workspace history and the original design file are retained locally.
+
+The sanitized main branch was pushed to the private stackSentinel-32/Synapse repository. The remote ref matched the local commit. Vercel and Cloudflare both presented sign-in screens, so no public URL has been verified. The build remains ready to import into a personal Vercel Hobby project.

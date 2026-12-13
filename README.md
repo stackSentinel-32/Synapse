@@ -21,4 +21,6 @@ Edit the typed records in `src/content/`. [Content guide](docs/CONTENT_GUIDE.md)
 
 ## Free hosting
 
+The validated production branch is published to the [private GitHub repository](https://github.com/stackSentinel-32/Synapse). Public deployment awaits hosting sign-in.
+
 Use Vercel Hobby with a personal account, Vite preset, and production branch `main`. The [configuration](vercel.json) specifies a clean install, the static build, output and deep-link handling. Cloudflare Pages Free supports the same output with its SPA fallback. The build emits route-specific HTML metadata and a sitemap when given a confirmed production origin. Preview builds suppress indexing. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
