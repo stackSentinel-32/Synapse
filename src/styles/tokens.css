@@ -1,0 +1,50 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --color-background: #F8F8F3;
+  --color-primary: #245C47;
+  --color-surface: #E8EFE5;
+  --color-text: #172923;
+  --color-border: #D9E2D8;
+  --color-secondary: #52635B;
+
+  --font-body: Inter, system-ui, sans-serif;
+  --font-heading: Manrope, system-ui, sans-serif;
+  --text-small: 0.8125rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+  --text-title: clamp(2.5rem, 1.75rem + 3.5vw, 5.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --content-width: 80rem;
+  --reading-width: 65ch;
+
+  --radius-control: 0.375rem;
+  --radius-circle: 50%;
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+  --focus-ring: 2px solid var(--color-primary);
+}
