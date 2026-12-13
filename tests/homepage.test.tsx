@@ -20,12 +20,12 @@ function domainLinks() {
 }
 
 describe('Homepage', () => {
-  it('renders the introduction and neutral portrait placeholder', () => {
+  it('renders the introduction and owner portrait', () => {
     renderHome()
 
     expect(screen.getByRole('heading', { level: 1, name: 'Piyush Madheshiya' })).toBeTruthy()
     expect(screen.getByText(/ECE undergraduate.*IIITDM Jabalpur/)).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'Portrait placeholder' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Portrait of Piyush Madheshiya' })).toBeTruthy()
     expect(domainLinks().getAllByRole('link')).toHaveLength(5)
   })
 

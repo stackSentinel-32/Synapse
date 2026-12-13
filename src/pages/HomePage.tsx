@@ -11,13 +11,7 @@ export function HomePage() {
       <PageContainer className="home-grid">
         <div className="home-intro">
           <div className="home-portrait">
-            {profile.portrait ? (
-              <img src={profile.portrait.src} alt={profile.portrait.alt} />
-            ) : (
-              <div className="portrait-placeholder" role="img" aria-label="Portrait placeholder">
-                <span aria-hidden="true">PM</span>
-              </div>
-            )}
+            <img src={profile.portrait.src} alt={profile.portrait.alt} width={profile.portrait.width} height={profile.portrait.height} fetchPriority="high" />
           </div>
           <p className="home-eyebrow">ECE undergraduate <span aria-hidden="true">·</span> {profile.institution}</p>
           <h1 id="home-title">{profile.firstName} <span>{profile.lastName}</span></h1>

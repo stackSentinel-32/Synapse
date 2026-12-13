@@ -15,3 +15,4 @@ playwright-report/
 .DS_Store
 Thumbs.db
 artifacts/
+/_owner_inputs/

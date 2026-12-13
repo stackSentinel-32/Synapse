@@ -100,3 +100,9 @@ No Stage 03 blockers. Full case studies are pending Stage 04.
 Chrome verified all 12 desktop articles at 1440 px and four representative articles at 390 px, including long and short content. Direct refresh, keyboard pagination, unknown routes, image descriptions and internal navigation passed with zero console errors or horizontal overflow. The 16 screenshots are under the Git-ignored `artifacts/stage-04/` directory.
 
 Approved Stage 03 is on local `main` at `fa4e15b`. Stage 04 is available on `stage/04-project-case-studies` for review. Stages 05–09 are pending.
+
+## Stage 05 — Personal profile
+
+Integrated the owner's portrait as a compact metadata-free WebP. Added About, a print-friendly résumé summary, and Contact with public email and profiles. Five résumé originals were preserved privately because they include contact details outside the approved public set. No originals appear in the build.
+
+TypeScript and 32 focused tests passed. Chrome checked the portrait and profile pages at 390 and 1440 px without overflow or console errors.

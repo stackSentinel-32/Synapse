@@ -343,3 +343,5 @@
     display: none;
   }
 }
+
+.home-portrait img { object-position: center 32%; }

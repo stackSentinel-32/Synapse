@@ -26,7 +26,7 @@ describe('Portfolio routing', () => {
 
   it.each([
     ['Home', 'Piyush Madheshiya'],
-    ['About', 'About'],
+    ['About', 'About me.'],
     ['Projects', "Things I've built."],
     ['Hackathons', 'Hackathons'],
     ['Research', 'Research'],
@@ -129,7 +129,7 @@ describe('Shared layout', () => {
     expect(mobile.getByRole('link', { name: 'Projects' }).getAttribute('aria-current')).toBe('page')
     await user.click(mobile.getByRole('link', { name: 'Contact' }))
 
-    expect(screen.getByRole('heading', { name: 'Contact' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Get in touch.' })).toBeTruthy()
     expect(screen.queryByRole('navigation', { name: 'Mobile' })).toBeNull()
     expect(document.activeElement).toBe(screen.getByRole('main'))
   })
@@ -158,6 +158,6 @@ describe('Shared layout', () => {
     }
 
     await user.click(footer.getByRole('link', { name: 'Contact' }))
-    expect(screen.getByRole('heading', { name: 'Contact' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Get in touch.' })).toBeTruthy()
   })
 })
