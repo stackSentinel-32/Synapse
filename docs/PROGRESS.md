@@ -38,3 +38,23 @@ Chrome production preview checks passed at 360, 390, 768, 1024, 1440, and 1920 p
 Screenshots are in the ignored `artifacts/stage-01/` directory. The four files are `desktop-1440.png`, `tablet-768.png`, `mobile-390.png`, and `mobile-menu-390.png`.
 
 Preview the build with `npm run preview` at http://localhost:4173. No Stage 01 blockers. Stages 02–09 are pending.
+
+## Stage 02 — Homepage and interactive neuron complete
+
+- Used the approved [homepage reference](references/homepage.png) for the two-column composition, asymmetrical portrait frame, sage palette, and branching illustration. The shared header and footer are retained.
+- Added an editorial introduction and a neutral monogram portrait placeholder. The portrait source, education, and interests are centralized in `src/content/profile.ts`.
+- Built the neuron from hand-drawn SVG paths. Five real links highlight their corresponding branches and endpoints on hover or keyboard focus. Domain identifiers and destinations are centralized in `src/content/domains.ts` for reuse. The project links preserve their filter queries.
+- Stage 01 was approved and fast-forwarded into local `main` at `4e7e325`. Stage 02 changes are available for review on `stage/02-homepage-neuron`.
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | Passed |
+| `npm run lint` | Passed |
+| `npm test` | 28 passed, including all 19 existing tests |
+| `npm run build` | Passed, output in `dist` |
+
+Chrome production preview checks passed at 360, 390, 768, 1024, 1440, and 1920 px. All five labels fit without overlap or horizontal scrolling. All five links passed touch and pointer activation checks. Keyboard focus, branch highlighting, keyboard activation, and reduced-motion behavior passed. Chrome reported no console or resource errors.
+
+Six screenshots are saved under the Git-ignored `artifacts/stage-02/` directory. Preview locally with `npm run preview` at http://localhost:4173.
+
+No Stage 02 blockers. The neutral placeholder remains until a separate portrait is approved. The Projects destination still contains the existing placeholder. Stages 03–09 are pending.

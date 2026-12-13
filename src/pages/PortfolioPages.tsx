@@ -2,16 +2,6 @@ import { Link, useParams } from 'react-router'
 import { PageContainer } from '../components/layout/PageContainer'
 import { PageHeading } from '../components/ui/PageHeading'
 
-export function HomePage() {
-  return (
-    <PageContainer className="placeholder-page">
-      <PageHeading title="Piyush Madheshiya">
-        Electronics and Communication Engineering undergraduate at IIITDM Jabalpur.
-      </PageHeading>
-    </PageContainer>
-  )
-}
-
 export function SectionPage({ title }: { title: string }) {
   return (
     <PageContainer className="placeholder-page">

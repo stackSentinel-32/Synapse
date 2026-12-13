@@ -1,6 +1,7 @@
+import { HomePage } from './pages/HomePage'
 import { Route, Routes } from 'react-router'
 import { SiteLayout } from './components/layout/SiteLayout'
-import { DetailPage, HomePage, NotFoundPage, SectionPage } from './pages/PortfolioPages'
+import { DetailPage, NotFoundPage, SectionPage } from './pages/PortfolioPages'
 
 export function App() {
   return (

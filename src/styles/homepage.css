@@ -1,0 +1,345 @@
+.home-hero {
+  position: relative;
+  display: grid;
+  min-block-size: 100%;
+  align-items: center;
+  isolation: isolate;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding-block: clamp(2.75rem, 5vw, 5rem) clamp(4rem, 7vw, 7rem);
+}
+
+.home-portrait {
+  position: relative;
+  inline-size: clamp(9.75rem, 20vw, 17.5rem);
+  aspect-ratio: 1.17;
+  margin: 0 0 var(--space-5) var(--space-3);
+}
+
+.home-portrait::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6% 5% 3% -5%;
+  border-radius: 49% 51% 46% 54% / 57% 43% 57% 43%;
+  background: #dce8da;
+  transform: rotate(-12deg);
+  content: '';
+}
+
+.home-portrait img,
+.portrait-placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 55% 45% 52% 48% / 53% 43% 57% 47%;
+}
+
+.home-portrait img {
+  display: block;
+  object-fit: cover;
+}
+
+.portrait-placeholder {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #bacfbf;
+  background: linear-gradient(145deg, #edf2e9, #c4d8c6);
+  color: var(--color-primary);
+}
+
+.portrait-placeholder::before,
+.portrait-placeholder::after {
+  position: absolute;
+  inset: 9% -11% 12%;
+  border: 1px solid #a5beab;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  content: '';
+}
+
+.portrait-placeholder::after {
+  inset: 19% -15% 2%;
+  transform: rotate(23deg);
+}
+
+.portrait-placeholder span {
+  z-index: 1;
+  font: 600 clamp(2.5rem, 5vw, 4.75rem)/1 var(--font-heading);
+  letter-spacing: -0.09em;
+}
+
+.home-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font-size: clamp(0.65rem, 1vw, 0.8125rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-eyebrow::before {
+  flex: 0 0 1.7rem;
+  block-size: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.home-intro h1 {
+  margin-block: var(--space-4);
+  font: 800 clamp(3rem, 5.05vw, 5.25rem)/0.99 var(--font-heading);
+  letter-spacing: -0.065em;
+}
+
+.home-intro h1 span {
+  display: inline-block;
+  color: var(--color-primary);
+}
+
+.home-description {
+  max-inline-size: 39ch;
+  color: var(--color-secondary);
+  font-size: var(--text-lead);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-block-start: var(--space-5);
+}
+
+.home-actions .button {
+  min-block-size: 3rem;
+  padding-inline: var(--space-4);
+  border-radius: 0.875rem;
+}
+
+.home-actions .button--solid:hover {
+  background: #1b4938;
+}
+
+.home-contours {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  inline-size: 100%;
+  block-size: clamp(3rem, 9vw, 8rem);
+  pointer-events: none;
+}
+
+.home-contours path {
+  fill: none;
+  stroke: #c2d3c6;
+  stroke-width: 0.75;
+}
+
+.home-contours path:first-child {
+  fill: #e6eee4;
+  fill-opacity: 0.68;
+}
+
+.neuron {
+  position: relative;
+  min-inline-size: 0;
+  aspect-ratio: 700 / 520;
+}
+
+.neuron-art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.neuron-guide {
+  fill: none;
+  stroke: #a8c6b3;
+  stroke-width: 1;
+  stroke-dasharray: 1.3 6;
+}
+
+.neuron-dendrites {
+  fill: #c2d6c7;
+  stroke: #adc8b8;
+  stroke-width: 0.85;
+  stroke-linecap: round;
+}
+
+.neuron-dendrites path {
+  fill: none;
+}
+
+.neuron-dendrites .dendrite-root {
+  stroke: #94b7a5;
+  stroke-width: 1.65;
+}
+
+.neuron-branch path {
+  fill: #58977e;
+  transition: fill var(--duration-normal);
+}
+
+.neuron-tip {
+  fill: #6ba988;
+  stroke: #3b7d60;
+  stroke-width: 1.2;
+  transition: fill var(--duration-normal);
+}
+
+.neuron-tip-halo {
+  fill: #aecdb4;
+  opacity: 0;
+  transition: opacity var(--duration-normal);
+}
+
+.neuron-soma {
+  stroke: #74a48d;
+  stroke-width: 0.75;
+}
+
+.neuron-cell-detail {
+  fill: none;
+  stroke-width: 0.7;
+  opacity: 0.55;
+}
+
+.neuron-domains {
+  padding: 0;
+  list-style: none;
+}
+
+.neuron-domains li {
+  position: absolute;
+}
+
+.neuron-domains [data-domain='ai-ml'] {
+  inset: 8.5% 61% auto auto;
+  inline-size: 31%;
+}
+
+.neuron-domains [data-domain='bioinformatics-ml'] {
+  inset: 10% 0 auto 70%;
+}
+
+.neuron-domains [data-domain='software'] {
+  inset: 44% 75% auto 0;
+}
+
+.neuron-domains [data-domain='robotics'] {
+  inset: 53% 0 auto 76.5%;
+}
+
+.neuron-domains [data-domain='research'] {
+  inset: 86% 30% auto 30%;
+}
+
+.neuron-link {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.375rem, 1.15vw, 1rem);
+  padding: clamp(0.4rem, 1vw, 0.85rem);
+  border: 1px solid #becfc2;
+  border-radius: 2rem;
+  background: #eff3eb;
+  color: var(--color-text);
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.neuron-link svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.neuron-link strong {
+  display: block;
+  font: 800 clamp(0.82rem, 1.38vw, 1.15rem)/1.15 var(--font-heading);
+}
+
+.neuron-summary {
+  display: block;
+  margin-block-start: var(--space-1);
+  color: var(--color-secondary);
+  font-size: clamp(0.7rem, 0.85vw, 0.85rem);
+}
+
+.neuron-link:is(:hover, :focus-visible) {
+  border-color: var(--color-primary);
+  background: #dceadd;
+}
+
+.neuron:has([data-domain='ai-ml'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='ai-ml'],
+.neuron:has([data-domain='bioinformatics-ml'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='bioinformatics-ml'],
+.neuron:has([data-domain='software'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='software'],
+.neuron:has([data-domain='robotics'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='robotics'],
+.neuron:has([data-domain='research'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='research'] {
+  & path { fill: var(--color-primary); }
+  & .neuron-tip { fill: var(--color-primary); }
+  & .neuron-tip-halo { opacity: 0.82; }
+}
+
+@media (max-width: 56rem) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .home-intro h1 {
+    font-size: clamp(2.8rem, 8.5vw, 4.75rem);
+  }
+
+  .neuron {
+    inline-size: min(100%, 43.75rem);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 36rem) {
+  .home-grid {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .home-intro h1 {
+    font-size: clamp(2.35rem, 10vw, 3.75rem);
+  }
+
+  .home-portrait {
+    margin-block-end: var(--space-4);
+  }
+
+  .neuron-link {
+    gap: var(--space-1);
+    padding: var(--space-1);
+    text-align: center;
+  }
+
+  .neuron-link svg {
+    inline-size: clamp(0.7rem, 3vw, 1.1rem);
+    block-size: auto;
+  }
+
+  .neuron-domains [data-domain='bioinformatics-ml'] .neuron-link {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .neuron-link strong {
+    font-size: clamp(0.69rem, 2.75vw, 0.9rem);
+  }
+
+  .neuron-summary {
+    display: none;
+  }
+}
