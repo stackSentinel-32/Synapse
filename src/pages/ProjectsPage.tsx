@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CodeXml, Cpu, ScanLine, Search, Workflow } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { PageContainer } from '../components/layout/PageContainer'
 import { PageHeading } from '../components/ui/PageHeading'
@@ -10,16 +10,9 @@ import './projects.css'
 const projectDomains = domains.filter((domain) => domain.id !== 'research')
 const orderedProjects = [...projects].sort((a, b) => a.order - b.order)
 
-const schematicIcons = {
-  'ai-ml': Workflow,
-  'bioinformatics-ml': ScanLine,
-  software: CodeXml,
-  robotics: Cpu,
-}
-
-function ProjectCard({ project }: { project: Project }) {
-  const { slug, name, description, primaryDomain, additionalDomains, thumbnail, technologies, repository } = project
-  const Schematic = primaryDomain ? schematicIcons[primaryDomain] : null
+function ProjectCard({ project, eager }: { project: Project; eager: boolean }) {
+  const { slug, name, description, primaryDomain, additionalDomains, technologies, repository } = project
+  const media = project.cover ?? project.thumbnail
   const labels = [primaryDomain, ...additionalDomains].flatMap((id) => {
     const domain = projectDomains.find((entry) => entry.id === id)
     return domain ? [domain.label] : []
@@ -27,11 +20,16 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="project-card" aria-labelledby={`project-${slug}`}>
-      {thumbnail ? (
-        <img className="project-thumbnail" src={thumbnail.src} alt={thumbnail.alt} loading="lazy" decoding="async" />
-      ) : (
-        <div className="project-schematic" data-domain={primaryDomain} aria-hidden="true">
-          {Schematic && <Schematic size={36} strokeWidth={1.2} />}
+      {media && (
+        <div className="project-card-media">
+          <img
+            src={media.src}
+            alt={media.alt}
+            width={media.width}
+            height={media.height}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+          />
         </div>
       )}
       <div className="project-card-body">
@@ -128,7 +126,9 @@ export function ProjectsPage() {
       </div>
       {visibleProjects.length ? (
         <div className="project-grid">
-          {visibleProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+          {visibleProjects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} eager={index === 0} />
+          ))}
         </div>
       ) : (
         <div className="project-empty">

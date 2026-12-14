@@ -18,3 +18,10 @@ Stage 04 used the repositories’ `main` branches pinned to the commits below. T
 | SmartSweep · Semester 5 report | Private owner-provided report, §§ 5–6 and 10, Figure 2 and Table 7 | Nested five-fold evaluation on 751 photographs reports 84.8% ± 2.0% accuracy and macro F1 0.848. Electrical signatures were simulated. Prototype integration, firmware, server, app and YOLO-based localization were planned. The source report and repository are not published here. |
 
 Case-study metric links point to revision-pinned sources. The four approved previews are reused with captions and intrinsic dimensions. Other figures are original system flows. No restricted datasets or patient records were copied.
+
+
+## Project cover attribution
+
+The DeepMedAlign cover crops four panels from the same VoxelMorph v2 example in the [verified registration figures](https://github.com/stackSentinel-32/DeepMedAlign/tree/f262d280f45dcace51e909ea8ad9dd22c8c59c82/results/figures). The figure uses the [SynthRAD2023 dataset by Thummerer et al.](https://doi.org/10.5281/zenodo.7260705), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The cover crops and resizes the original panels and adds modality labels. The visible subject code and source metadata are omitted.
+
+The LifeCheck AI cover illustrates the documented regional monitoring, groundwater quality forecast and empirical uncertainty interval. VariantScout illustrates the verified conservation, ESM-2 and structural inputs to mutation ranking.

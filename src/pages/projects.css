@@ -120,9 +120,8 @@
   background: #fbfbf7;
 }
 
-.project-thumbnail,
-.project-schematic {
-  display: block;
+.project-card-media {
+  overflow: hidden;
   width: 100%;
   aspect-ratio: 2 / 1;
   border-block-end: 1px solid var(--color-border);
@@ -131,30 +130,11 @@
   background: var(--color-surface);
 }
 
-.project-thumbnail {
-  object-fit: cover;
-  object-position: center 24%;
-}
-
-.project-schematic {
-  position: relative;
-  display: grid;
-  overflow: hidden;
-  place-items: center;
-  color: var(--color-primary);
-}
-
-.project-schematic[data-domain] {
-  background-image: radial-gradient(#c4d5c7 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-
-.project-schematic svg {
-  box-sizing: content-box;
-  padding: var(--space-3);
-  border: 1px solid #b4c8b9;
-  border-radius: 0.625rem;
-  background: var(--color-background);
+.project-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .project-card-body {

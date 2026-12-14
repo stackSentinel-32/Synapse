@@ -44,6 +44,18 @@ describe('Project archive', () => {
       .toEqual(approved.map(([slug]) => '/projects/' + slug))
   })
 
+  it('shows a named archive cover for each project and lazy-loads the later cards', () => {
+    renderAt()
+
+    approved.forEach(([slug, name], index) => {
+      const cover = within(screen.getByRole('article', { name })).getByRole('img')
+      expect(cover.getAttribute('src')).toBe('/images/projects/covers/' + slug + '.webp')
+      expect(cover.getAttribute('alt')).toBeTruthy()
+      expect(cover.getAttribute('width')).toBe('1200')
+      expect(cover.getAttribute('loading')).toBe(index === 0 ? 'eager' : 'lazy')
+    })
+  })
+
   it.each([
     ['AI / ML', 'ai-ml', approved.map(([, name]) => name)],
     ['Bioinformatics + ML', 'bioinformatics-ml', ['lncSignal-AD', 'VariantScout']],

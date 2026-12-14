@@ -12,6 +12,7 @@ export interface Project {
   primaryDomain?: ProjectDomain
   additionalDomains: readonly ProjectDomain[]
   technologies: readonly string[]
+  cover?: { src: string; alt: string; width: number; height: number }
   thumbnail?: { src: string; alt: string; sourcePath: string; width: number; height: number }
   repository?: string
   demo?: string
@@ -38,6 +39,12 @@ const catalog = [
       width: 1024,
       height: 521,
     },
+    cover: {
+      src: '/images/projects/covers/lifecheck-ai.webp',
+      alt: 'Workflow schematic showing regional monitoring and aquifer data, groundwater quality forecasting, and forecast uncertainty',
+      width: 1200,
+      height: 600,
+    },
     order: 1,
     verification: 'readme',
   },
@@ -57,6 +64,12 @@ const catalog = [
       height: 900,
     },
     demo: 'https://stockrescue-production.up.railway.app/',
+    cover: {
+      src: '/images/projects/covers/nexvanta.webp',
+      alt: 'Nexvanta Risk Intelligence screenshot showing a conditional stockout scenario',
+      width: 1200,
+      height: 750,
+    },
     order: 2,
     verification: 'readme',
   },
@@ -75,6 +88,12 @@ const catalog = [
       width: 1422,
       height: 884,
     },
+    cover: {
+      src: '/images/projects/covers/lncsignal-ad.webp',
+      alt: 'Conceptual neuron and RNA illustration beside a diagram of the analysis pipeline',
+      width: 1200,
+      height: 600,
+    },
     order: 3,
     sources: [{ label: 'Dependency manifest', url: github + 'lncRNA-Alzheimers-Biomarkers/blob/main/requirements.txt' }],
     verification: 'readme',
@@ -87,6 +106,12 @@ const catalog = [
     additionalDomains: [],
     technologies: ["Python","pandas","scikit-learn","XGBoost","PyArrow"],
     repository: github + 'Retentra',
+    cover: {
+      src: '/images/projects/covers/retentra.webp',
+      alt: 'Conceptual diagram of customer data flowing through churn prediction to retention planning',
+      width: 1200,
+      height: 432,
+    },
     order: 4,
     verification: 'readme',
   },
@@ -98,6 +123,12 @@ const catalog = [
     additionalDomains: ["ai-ml"],
     technologies: ["FastAPI","ChromaDB","Ollama","RAG","MongoDB","Groq"],
     repository: github + 'MediGuide',
+    cover: {
+      src: '/images/projects/covers/mediguide.webp',
+      alt: 'Conceptual diagram of medical document retrieval and page citations',
+      width: 1200,
+      height: 600,
+    },
     order: 5,
     verification: 'readme',
   },
@@ -109,6 +140,12 @@ const catalog = [
     additionalDomains: ["ai-ml"],
     technologies: ["ESM-2","AlphaFold","ProteinGym","Biopython","Ridge regression"],
     repository: github + 'variantScout',
+    cover: {
+      src: '/images/projects/covers/variantscout.webp',
+      alt: 'Conceptual workflow from protein sequence through conservation, ESM-2 and structural context to mutation ranking',
+      width: 1200,
+      height: 600,
+    },
     order: 6,
     verification: 'readme',
   },
@@ -120,6 +157,12 @@ const catalog = [
     additionalDomains: [],
     technologies: ["Python","LightGBM","RapidFuzz","Entity resolution","Feature engineering"],
     repository: github + 'fragment-fuse',
+    cover: {
+      src: '/images/projects/covers/fragment-fuse.webp',
+      alt: 'Example business records flowing through an entity resolution pipeline',
+      width: 1200,
+      height: 514,
+    },
     order: 7,
     verification: 'readme',
   },
@@ -138,6 +181,12 @@ const catalog = [
       width: 3179,
       height: 2163,
     },
+    cover: {
+      src: '/images/projects/covers/deepmedalign.webp',
+      alt: 'Four matching slices from an authentic DeepMedAlign example: fixed MRI, moving CT, registered CT, and difference map',
+      width: 1200,
+      height: 600,
+    },
     order: 8,
     verification: 'readme',
   },
@@ -149,6 +198,12 @@ const catalog = [
     additionalDomains: ["software"],
     technologies: ["Apache Kafka","LightGBM","Isolation Forest","FastAPI","PostgreSQL","Docker"],
     repository: github + 'fraud-stream',
+    cover: {
+      src: '/images/projects/covers/fraud-stream.webp',
+      alt: 'Sample transaction flowing through a streaming fraud detection and monitoring pipeline',
+      width: 1200,
+      height: 600,
+    },
     order: 9,
     verification: 'readme',
   },
@@ -160,6 +215,12 @@ const catalog = [
     additionalDomains: [],
     technologies: ["Python","scikit-learn","CountVectorizer","Streamlit","Pandas","TMDB API"],
     repository: github + 'movie_search_and_recommendation_sytem',
+    cover: {
+      src: '/images/projects/covers/movie-recommendation.webp',
+      alt: 'Conceptual movie artwork alongside a metadata vectorization and similarity workflow',
+      width: 1200,
+      height: 600,
+    },
     order: 10,
     verification: 'readme',
   },
@@ -171,6 +232,12 @@ const catalog = [
     additionalDomains: [],
     technologies: ["Python","Decision Tree Regressor","Streamlit"],
     repository: github + 'crop_yeild',
+    cover: {
+      src: '/images/projects/covers/crop-yield.webp',
+      alt: 'Conceptual field heatmap and decision tree workflow for estimating crop yield',
+      width: 1200,
+      height: 600,
+    },
     order: 11,
     verification: 'readme',
   },
@@ -182,6 +249,12 @@ const catalog = [
     additionalDomains: ["ai-ml"],
     technologies: ["ESP32","ESP32-CAM","MobileNetV2","EfficientNet-Lite4","SVM","MQTT"],
     sources: [{ label: 'SmartSweep Semester 5 report, software architecture and Table 7' }],
+    cover: {
+      src: '/images/projects/covers/smartsweep.webp',
+      alt: 'Design illustration of a cleaning mechanism mounted on rooftop solar panels',
+      width: 1200,
+      height: 667,
+    },
     order: 12,
     verification: 'owner-summary',
   },

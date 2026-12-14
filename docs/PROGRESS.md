@@ -143,3 +143,23 @@ Added the owner-supplied AI and machine learning résumé as a public PDF with a
 The résumé viewer uses the owner's Google Drive link. The direct PDF download remains available. Profile tests, TypeScript and the production build passed.
 
 The public resume now labels the Google Drive viewer separately from the direct PDF viewer and download. Restored the supplied public profile and demo hyperlinks inside the hosted PDF. Profile tests, type checking, lint and build passed.
+
+## Project cover refinement — ready for owner review
+
+- Reviewed all 12 supplied covers. The archive uses nine optimized WebP covers in 2:1 frames with intrinsic dimensions, descriptive alt text, and lazy loading after the first card. The nine approved originals total 11.47 MB and the WebPs total 0.49 MB, all at 1200 px wide. The originals are stored in the ignored owner-input directory.
+- Removed Retentra's incorrect 0.89 AUC and illustrated results strip. The case study still records a frozen-holdout ROC-AUC of 0.6482 and a top-6% policy with financial projections. Removed unverified counts from lncSignal-AD, a fabricated yield result and unsupported soil input from Crop Yield Prediction, and clinical guidance wording from MediGuide.
+- Withheld the supplied LifeCheck AI, DeepMedAlign and VariantScout images due to inaccurate groundwater forecasting claims, unverified medical registration outputs, and unsupported protein modeling claims and results, respectively. LifeCheck AI and DeepMedAlign use their existing verified images. VariantScout is text-only. Case-study media and homepage files are unchanged.
+- Chrome checked all 12 cards at 360, 390, 768, 1024, 1440 and 1920 px for image mapping, loads, fit, row alignment and horizontal overflow. Desktop and mobile screenshots were visually reviewed. Search, domain filtering, all 12 detail pages, the four original figures and five homepage neuron destinations passed with no console errors. TypeScript, ESLint, all 86 tests and the production build passed.
+- Full desktop and mobile screenshots are in the ignored artifacts/project-cover-final directory. The changes are local on refinement/project-covers pending owner review.
+
+
+### Final three cover corrections
+
+- All 12 cards now have distinct covers. The nine reviewed WebPs, the card layout and case-study figures are preserved. The complete cover set is 676 KB.
+- LifeCheck AI and VariantScout use labeled workflow schematics grounded in the verified project sources. No verified VariantScout structure or ranking screenshot was found. DeepMedAlign uses four panels from one original VoxelMorph v2 figure, including the moving CT. The crop omits the subject code and metadata and carries SynthRAD2023 attribution and its CC BY-NC 4.0 license.
+- Chrome loaded all 12 covers at 360, 390, 768, 1024, 1440 and 1920 px without horizontal overflow, distortion or console errors. Desktop and mobile captures were visually reviewed. Search, filters, all 12 detail routes, original case-study figures and homepage neuron links passed. TypeScript, ESLint, all 87 tests and the production build passed.
+- The current Synapse main commit has a successful Vercel status for the existing piyush-synapse project. The preferred repository name returned 404 with available GitHub access. No remote, repository or deployment settings changed. Updated screenshots are under the ignored artifacts/project-cover-final directory.
+
+## Instagram profile update
+
+Updated the shared Instagram link to the owner-provided @piyushms.32. TypeScript, ESLint, all 87 tests and the production build passed for the cover and profile release.

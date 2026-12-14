@@ -144,7 +144,7 @@ describe('Shared layout', () => {
       ['LinkedIn', 'https://www.linkedin.com/in/piyush-madheshiya-62aa78340/'],
       ['Gmail', 'mailto:piyushmadheshiyawork@gmail.com'],
       ['X / Twitter', 'https://x.com/Piyushsm08'],
-      ['Instagram', 'https://www.instagram.com/piyush_ms_08'],
+      ['Instagram', 'https://www.instagram.com/piyushms.32'],
     ]
 
     expect(social.getAllByRole('link')).toHaveLength(destinations.length)
