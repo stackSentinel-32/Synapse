@@ -1,5 +1,3 @@
-# PIYUSH — SYNAPSE
-
 The engineering portfolio of Piyush Madheshiya, an Electronics and Communication Engineering undergraduate at IIITDM Jabalpur. It includes a searchable project archive, case studies, competitions, a research notebook, engineering notes, and a professional summary.
 
 The static frontend uses React, TypeScript, Vite, React Router, Lucide React, and custom CSS. Icons and fonts needed to render the site are served locally.
