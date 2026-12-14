@@ -163,3 +163,7 @@ The public resume now labels the Google Drive viewer separately from the direct 
 ## Instagram profile update
 
 Updated the shared Instagram link to the owner-provided @piyushms.32. TypeScript, ESLint, all 87 tests and the production build passed for the cover and profile release.
+
+## About, footer and hackathon updates
+
+Removed Campus involvement from About and the shared footer tagline. Added Adobe University Hackathon participation from the certificate dated 9 August 2026 and clarified Flipkart GridLock 2.0 Round 2 prototype participation. The source attachments stay private. All 87 tests, TypeScript, ESLint and the production build passed.

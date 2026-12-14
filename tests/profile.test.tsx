@@ -20,7 +20,8 @@ it('shows the verified profile and describes GCI World as an online course', () 
   const page = open('/about')
   expect(page.getByText(/2024–2028/)).toBeTruthy()
   expect(page.getByText(/online data science course/i)).toBeTruthy()
-  expect(page.getByText(/HackByte MLH Event Lead/)).toBeTruthy()
+  expect(page.queryByRole('heading', { name: 'Campus involvement' })).toBeNull()
+  expect(within(screen.getByRole('contentinfo')).queryByText('Everything is connected.')).toBeNull()
 })
 
 it('shows the public résumé with a Drive viewer, direct viewer, and download', () => {

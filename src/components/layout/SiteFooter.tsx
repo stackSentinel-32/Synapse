@@ -8,10 +8,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <PageContainer>
         <div className="footer-row">
-          <div>
-            <p className="footer-name">Piyush Madheshiya</p>
-            <p className="footer-tagline">Everything is connected.</p>
-          </div>
+          <p className="footer-name">Piyush Madheshiya</p>
           <div className="footer-links">
             <Link className="text-link footer-contact" to="/contact">
               Contact <ArrowUpRight aria-hidden="true" size={16} />

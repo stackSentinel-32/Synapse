@@ -19,12 +19,6 @@ export const profile = {
     title: 'GCI World 2026',
     description: 'Online data science course from the Matsuo-Iwasawa Lab at the University of Tokyo, covering statistics, machine learning, and SQL.',
   },
-  leadership: [
-    'Fest Coordinator, Riwayat 2026',
-    'Business and Management Club committee',
-    'HackByte MLH Event Lead',
-    'Core Mentor, AI/ML Development Wing',
-  ],
   skills: [
     { title: 'Programming', text: 'Python, C++, SQL, JavaScript, TypeScript and MATLAB' },
     { title: 'Machine learning', text: 'PyTorch, scikit-learn, LightGBM, computer vision and model evaluation' },

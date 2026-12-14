@@ -33,8 +33,16 @@ export const events: readonly EventEntry[] = [
     year: 2026,
     organizer: 'Flipkart',
     status: 'Round 2 · Prototype phase',
-    description: 'The event correspondence confirms participation in the prototype phase. The associated work explored geospatial traffic forecasting.',
+    description: 'Reached Round 2 and participated in the prototype phase with a geospatial traffic forecasting project.',
     project: { label: 'Traffic forecasting repository', href: 'https://github.com/stackSentinel-32/geo-spatial-traffic-forecasting-Flipkart-gridlock2.0' },
+  },
+  {
+    name: 'Adobe University Hackathon',
+    year: 2026,
+    organizer: 'Adobe',
+    status: 'Participant',
+    achievement: { title: 'Participant', evidence: 'Certificate of Participation', date: '9 August 2026' },
+    description: 'Participated in the Adobe University Hackathon as a student at IIITDM Jabalpur.',
   },
   {
     name: 'Amazon ML Challenge 2026',

@@ -246,14 +246,9 @@ button {
   letter-spacing: -0.035em;
 }
 
-.footer-tagline,
 .footer-copyright {
   color: var(--color-secondary);
   font-size: var(--text-small);
-}
-
-.footer-tagline {
-  margin-block-start: var(--space-1);
 }
 
 .footer-contact {

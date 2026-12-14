@@ -22,10 +22,6 @@ export function AboutPage() {
             <h3>{profile.course.title}</h3>
             <p>{profile.course.description}</p>
           </section>
-          <section className="editorial-section">
-            <h2>Campus involvement</h2>
-            <ul>{profile.leadership.map((role) => <li key={role}>{role}</li>)}</ul>
-          </section>
         </div>
         <aside className="editorial-aside" aria-label="Working philosophy">
           <blockquote>{profile.philosophy}</blockquote>
