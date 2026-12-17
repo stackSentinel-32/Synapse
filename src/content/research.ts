@@ -21,14 +21,14 @@ export interface Paper {
   methodology: string
   findings: string
   limitations: string
-  ownerNotes?: string
+  notes?: string
   projectSlug?: string
 }
 
 export const researchProjects = [
-  { slug: 'lncsignal-ad', title: 'lncSignal-AD', text: 'Blood discovery and brain tissue associations answer different questions. Blood replication missed its prespecified threshold, and independent external validation of the internally evaluated model remains blocked.' },
-  { slug: 'variantscout', title: 'VariantScout', text: 'Compares conservation, protein language models, and structural signals using retrospective held-out-protein benchmarks. The rankings have yet to be validated prospectively in a laboratory.' },
-  { slug: 'deepmedalign', title: 'DeepMedAlign', text: 'Explores deformable CT–MR registration. The reported classical and learned results cover different cohorts and describe experimental mask alignment.' },
+  { slug: 'lncsignal-ad', title: 'lncSignal-AD', text: 'Compares RNA expression in Alzheimer’s disease using blood and postmortem brain tissue. The blood results fell short of the replication target, and the prediction model still needs testing on independent data.' },
+  { slug: 'variantscout', title: 'VariantScout', text: 'Compares sequence conservation, protein language models, and structural features by holding out entire proteins. The rankings still need testing in new lab experiments.' },
+  { slug: 'deepmedalign', title: 'DeepMedAlign', text: 'Uses traditional and learned methods to align CT and MRI scans. The experiments measure brain-mask alignment across different groups of scans.' },
 ] as const
 
 export const papers: readonly Paper[] = [

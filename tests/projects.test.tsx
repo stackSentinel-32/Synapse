@@ -133,11 +133,11 @@ describe('Project detail routes', () => {
     expect(screen.getByText('SimPy')).toBeTruthy()
   })
 
-  it('renders an incomplete project without outbound links', () => {
+  it('shows project limitations and omits unavailable links', () => {
     renderAt('/projects/smartsweep')
     const detail = within(screen.getByRole('main'))
 
-    expect(detail.getByText(/repository and evidence of physical integration remain unavailable/)).toBeTruthy()
+    expect(detail.getByText(/Assembling and testing the full cleaning system were next steps/)).toBeTruthy()
     expect(detail.getAllByRole('link').filter((link) => link.hasAttribute('target'))).toHaveLength(0)
   })
 

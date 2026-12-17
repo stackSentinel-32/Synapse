@@ -33,9 +33,9 @@ export function ProjectDetailPage() {
         </Link>
         <article aria-label={project?.name ?? 'Project not found'}>
           <header className="article-header">
-            {project && <p className="project-domain">{domain?.label ?? 'Classification pending'}</p>}
+            {domain && <p className="project-domain">{domain.label}</p>}
             <PageHeading title={project?.name ?? 'Project not found'}>
-              {project ? project.description ?? 'Project details are pending confirmation.' : 'This project is unavailable in the archive.'}
+              {project?.description}
             </PageHeading>
             {technologies.length > 0 && (
               <ul className="technology-list article-technologies" aria-label="Technologies">
@@ -57,11 +57,10 @@ export function ProjectDetailPage() {
               </div>
             )}
           </header>
-          {study?.evidenceNote && <p className="article-evidence">{study.evidenceNote}</p>}
           {project?.thumbnail && (
             <figure className="article-figure">
               <img src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy" decoding="async" />
-              <figcaption>{project.thumbnail.alt}. Repository preview.</figcaption>
+              <figcaption>{project.thumbnail.alt}.</figcaption>
             </figure>
           )}
           {study?.flow && (
@@ -74,9 +73,22 @@ export function ProjectDetailPage() {
               </ol>
             </figure>
           )}
+          {study?.sections.map(({ heading, paragraphs }) => (
+            <section key={heading} className="article-section">
+              <h2>{heading}</h2>
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </section>
+          ))}
+          {project?.ownerRole && (
+            <section className="article-section" aria-labelledby="project-role">
+              <h2 id="project-role">My role</h2>
+              <p>{[project.projectType, project.duration, project.ownerRole].filter(Boolean).join(' · ')}</p>
+              {project.personalContribution && <p>{project.personalContribution}</p>}
+            </section>
+          )}
           {study?.metrics && study.metrics.length > 0 && (
             <section className="article-section" aria-labelledby="results-title">
-              <h2 id="results-title">Reported results</h2>
+              <h2 id="results-title">Results</h2>
               <dl className="article-metrics">
                 {study.metrics.map((metric) => (
                   <div key={metric.label}>
@@ -94,12 +106,7 @@ export function ProjectDetailPage() {
               </dl>
             </section>
           )}
-          {study?.sections.map(({ heading, paragraphs }) => (
-            <section key={heading} className="article-section">
-              <h2>{heading}</h2>
-              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </section>
-          ))}
+          {study?.limitations && <p className="article-evidence">{study.limitations}</p>}
           {((study?.sources?.length ?? 0) > 0 || (project?.sources?.length ?? 0) > 0) && (
             <section className="article-section article-sources" aria-labelledby="article-sources-title">
               <h2 id="article-sources-title">Sources</h2>

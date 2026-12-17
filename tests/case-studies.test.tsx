@@ -44,7 +44,7 @@ describe('Technical case studies', () => {
     renderArticle('movie-recommendation')
     const article = within(screen.getByRole('article'))
 
-    expect(article.queryByRole('heading', { name: 'Reported results' })).toBeNull()
+    expect(article.queryByRole('heading', { name: 'Results' })).toBeNull()
     expect(article.queryByRole('img')).toBeNull()
     expect(article.getByText('System flow')).toBeTruthy()
   })
@@ -70,7 +70,7 @@ describe('Technical case studies', () => {
     expect(pagination.getByRole('link', { name: 'Previous project Crop Yield Prediction' })).toBeTruthy()
     expect(pagination.queryByRole('link', { name: /next project/i })).toBeNull()
     expect(screen.getByText('84.8%')).toBeTruthy()
-    expect(screen.getByText(/repository and evidence of physical integration remain unavailable/)).toBeTruthy()
+    expect(screen.getByText(/Assembling and testing the full cleaning system were next steps/)).toBeTruthy()
   })
 
   it('shows recovery navigation only for an unknown project slug', () => {

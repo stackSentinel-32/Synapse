@@ -22,7 +22,7 @@ it('shows paper provenance and its suggested reading status', () => {
   const page = open('/research/voxelmorph')
   expect(page.getByText('Suggested reading')).toBeTruthy()
   expect(page.getByRole('link', { name: 'Original paper' }).getAttribute('href')).toBe('https://doi.org/10.1109/TMI.2019.2897538')
-  expect(page.queryByRole('heading', { name: 'Owner notes' })).toBeNull()
+  expect(page.queryByRole('heading', { name: 'Notes' })).toBeNull()
 })
 
 it('renders three public engineering notes', () => {

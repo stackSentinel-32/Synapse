@@ -33,9 +33,9 @@ function ProjectCard({ project, eager }: { project: Project; eager: boolean }) {
         </div>
       )}
       <div className="project-card-body">
-        <p className="project-domain">{labels.join(' · ') || 'Classification pending'}</p>
+        {labels.length > 0 && <p className="project-domain">{labels.join(' · ')}</p>}
         <h2 id={`project-${slug}`}>{name}</h2>
-        <p className="project-description">{description ?? 'Project details are pending confirmation.'}</p>
+        {description && <p className="project-description">{description}</p>}
         {technologies.length > 0 && (
           <ul className="technology-list" aria-label="Technologies">
             {technologies.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}

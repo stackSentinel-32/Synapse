@@ -22,7 +22,7 @@ export function ResearchPage() {
   const suggested = papers.filter(({ status }) => status === 'suggested')
 
   return (
-    <EditorialPage title="Questions worth exploring." introduction="A research notebook on computational biology, medical imaging, and the evaluations that make model results interpretable.">
+    <EditorialPage title="Questions worth exploring." introduction="Projects in computational biology and medical imaging, with suggested papers on the methods behind them.">
       <div className="editorial-reading">
         <section className="editorial-section">
           <h2>Research and experiments</h2>
@@ -67,7 +67,7 @@ export function PaperPage() {
             <a className="button button--solid" href={paper.url} target="_blank" rel="noopener noreferrer">Original paper <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </section>
-        {[['Methodology', paper.methodology], ['Findings', paper.findings], ['Limitations', paper.limitations], ['Owner notes', paper.ownerNotes]].filter(([, value]) => value).map(([title, value]) => (
+        {[['Methodology', paper.methodology], ['Findings', paper.findings], ['Limitations', paper.limitations], ['Notes', paper.notes]].filter(([, value]) => value).map(([title, value]) => (
           <section className="editorial-section" key={title}><h2>{title}</h2><p>{value}</p></section>
         ))}
         {paper.projectSlug && (
@@ -80,7 +80,7 @@ export function PaperPage() {
 
 export function BlogPage() {
   return (
-    <EditorialPage title="Notes from the process." introduction="Short, source-backed engineering notes on the decisions behind the projects.">
+    <EditorialPage title="Notes from the process." introduction="Short notes on model evaluation, inventory planning, and document retrieval.">
       <div className="editorial-section editorial-reading">
         {publishedArticles.map((note) => (
           <article className="editorial-entry" key={note.slug}>
@@ -103,7 +103,7 @@ export function BlogArticlePage() {
     <EditorialPage title={note.title} introduction={note.summary} lead={<BackLink to="/blog" label="Back to Blog" />}>
       <article className="editorial-reading">
         <p className="editorial-label editorial-note-meta">
-          Source-backed engineering note · {note.category} · {articleReadingMinutes(note)} min read
+          {note.category} · {articleReadingMinutes(note)} min read
           {note.published && <> · <time dateTime={note.published}>{note.published}</time></>}
         </p>
         {note.sections.map(({ title, text }) => (

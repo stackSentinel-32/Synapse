@@ -167,3 +167,12 @@ Updated the shared Instagram link to the owner-provided @piyushms.32. TypeScript
 ## About, footer and hackathon updates
 
 Removed Campus involvement from About and the shared footer tagline. Added Adobe University Hackathon participation from the certificate dated 9 August 2026 and clarified Flipkart GridLock 2.0 Round 2 prototype participation. The source attachments stay private. All 87 tests, TypeScript, ESLint and the production build passed.
+
+
+## Stage 10 — Content authenticity and résumé alignment
+
+- Rewrote the Home and About introductions, project summaries, and public notebook and competition copy. Project pages now describe the work before showing results and place the main scope notes after those results. Added owner-supplied roles and contributions for five projects, with dates where supported.
+- The LifeCheck AI page describes the current regional groundwater features and the earlier environmental monitoring scope. The historical Random Forest implementation handled water quality. The 34+ CPCB and linear 48-hour AQI résumé claims need supporting evidence. The linked résumé PDFs were left intact.
+- Added DeepMedAlign as team research on About and the résumé summary with the October 2025–July 2026 dates from the supplied résumés. GCI World is an in-progress online course. Updated the skills groups and added selected competition results, verified peak coding ratings, and the NPTEL certificate. Robotics placements come from the owner’s notes and résumés.
+- TypeScript, ESLint, all 87 tests, and the production build passed. Chrome checked 11 routes at 390 px and 1440 px, confirmed the 12 covers and five neuron links, and produced ten screenshots in the ignored artifacts/stage-10 folder. No horizontal overflow or console errors were observed.
+- Corrected the local origin URL to stackSentinel-32/portfolio.dev and based refinement/10-content-authenticity on the owner's existing README update. Open content questions are in the ignored owner-input folder. Stage 10 is ready for local review.

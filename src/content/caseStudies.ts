@@ -4,7 +4,7 @@ import type { ProjectSlug } from './projects'
 export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   "lifecheck-ai": {
     "revision": "42437de32fc506f11889c344de443a06b31e4bf9",
-    "evidenceNote": "Regional groundwater estimates describe monitoring locations and model uncertainty. Household drinking-water decisions require a sample from the household supply.",
+    "limitations": "The forecasts describe regional conditions. Household drinking-water decisions require testing a sample from the household supply, including for contaminants such as E. coli.",
     "flow": [
       "Historical monitoring",
       "Spatial feature store",
@@ -16,22 +16,22 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
       {
         "label": "Historical samples",
         "value": "108,511",
-        "context": "CGWB records reported for the offline feature-store build.",
-        "limitation": "Historical records include repeated measurements. They are separate from the indexed borewell count.",
+        "context": "Historical groundwater measurements from the Central Ground Water Board.",
+        "limitation": "Some borewells were sampled more than once.",
         "sourcePath": "README.md"
       },
       {
         "label": "Indexed borewells",
         "value": "20,127",
-        "context": "Reported borewell index assembled from those records, with groundwater-level and spatial context.",
+        "context": "Borewells indexed with local groundwater-level and aquifer information.",
         "limitation": "Index coverage varies by region and measured parameter.",
         "sourcePath": "README.md"
       },
       {
         "label": "Spatial pH MAE",
         "value": "0.32000",
-        "context": "Promoted v3 pH forecast on the recorded spatial evaluation, compared with 0.32492 for the previous forecast.",
-        "limitation": "This comparison covers pH; the v3 review retained earlier forecasts for the other targets.",
+        "context": "Mean absolute pH error fell from 0.32492 to 0.32000 on the same spatial evaluation.",
+        "limitation": "The update applies to pH. Other parameters still use the earlier forecasts where eligible.",
         "sourcePath": "V3_REVIEW.md"
       }
     ],
@@ -39,20 +39,20 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
       {
         "heading": "From measurements to regional features",
         "paragraphs": [
-          "Groundwater measurements come from stations with uneven sampling histories. The offline build cleans the records into a Parquet index, associates stations with aquifer polygons, and adds groundwater-level features from nearby wells or district context. Spatial lookup then gives the API a regional basis for places without a recent station reading."
+          "Groundwater monitoring stations are sampled at different times. The team cleaned the readings into a Parquet index, linked wells to aquifer maps, and added groundwater-level readings from nearby wells or the surrounding district. FastAPI uses that index to look up places without a recent local reading."
         ]
       },
       {
         "heading": "Forecasting and assessment",
         "paragraphs": [
-          "The pH path predicts a change from the last observed value when local history exists. A separate model estimates pH where station history is unavailable. Empirical residual intervals communicate forecast spread. The experimental conformal alternatives were wider on the recorded comparison, so the active service kept the empirical bands.",
-          "A deterministic rules layer checks estimates against documented BIS thresholds and lists critical tests that are missing. This keeps the forecast, the threshold assessment and the available measurements traceable to separate steps."
+          "LightGBM estimates how pH changes from the last monitored reading. Where local history is missing, a separate spatial model estimates pH. The dashboard shows an uncertainty range based on past forecast errors. The team kept those ranges after testing wider conformal intervals.",
+          "A separate rules layer compares estimates with BIS thresholds and lists important tests that are missing."
         ]
       },
       {
         "heading": "Beyond groundwater",
         "paragraphs": [
-          "The same site includes outdoor risk, air quality, maps and alerts. The groundwater output cannot establish the safety of an individual household supply, particularly where microbiological or other critical measurements are absent."
+          "The dashboard began with environmental monitoring and still includes air quality, outdoor conditions, maps and alerts. The groundwater forecasting tools extend that work to regional water quality."
         ]
       }
     ],
@@ -77,7 +77,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   },
   "nexvanta": {
     "revision": "e95d6d0563830d187ce78c285662d1c5c92e0f9e",
-    "evidenceNote": "All evaluation results below come from a synthetic SimPy workload.",
+    "limitations": "The SimPy scenarios use synthetic demand. The results describe those simulations.",
     "flow": [
       "Demand and stock",
       "Compatible packs",
@@ -150,7 +150,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   },
   "lncsignal-ad": {
     "revision": "e65b402f60b0a1cdea0579d9526718572d9a3734",
-    "evidenceNote": "This is a research analysis and manuscript. Blood replication missed its prespecified threshold, and independent external validation is blocked.",
+    "limitations": "The blood replication missed its planned threshold. Testing the predictive model on an independent dataset still requires comparable assays and normalization.",
     "metrics": [
       {
         "label": "Source expression profiles",
@@ -227,7 +227,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   },
   "retentra": {
     "revision": "234f3d14e58f282d1239dfd050b41e6ee49c0026",
-    "evidenceNote": "Campaign figures are conditional projections based on the selected policy and assumptions about intervention effects.",
+    "limitations": "Campaign outcomes are projections based on the selected contact policy and assumptions about how customers respond.",
     "flow": [
       "Integrity audit",
       "Development partition",
@@ -252,7 +252,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
         ]
       },
       {
-        "heading": "What the evidence can support",
+        "heading": "What the holdout tells us",
         "paragraphs": [
           "The holdout report compares model discrimination and applies the selected policy under different prevalence and cost assumptions. The financial result is a conditional projection. A measured campaign lift would require intervention data, including who would have stayed without the offer."
         ]
@@ -336,7 +336,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   },
   "variantscout": {
     "revision": "d8e2f0445677c62b57f9bbaf90647a40a37ffc01",
-    "evidenceNote": "The comparison is retrospective and uses existing ProteinGym measurements.",
+    "limitations": "The comparison is retrospective and uses existing ProteinGym measurements.",
     "flow": [
       "Conservation",
       "Language-model scores",
@@ -452,13 +452,13 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   },
   "deepmedalign": {
     "revision": "f262d280f45dcace51e909ea8ad9dd22c8c59c82",
-    "evidenceNote": "The results concern experimental brain-mask registration on SynthRad 2023. They do not establish clinical performance.",
+    "limitations": "The SynthRAD2023 experiments measure brain-mask alignment. Clinical performance remains untested.",
     "metrics": [
       {
         "label": "Version 1 mask Dice",
         "value": "0.965 ± 0.006",
-        "context": "The project methodology reports this overlap for its initial VoxelMorph model.",
-        "limitation": "Its accompanying HD95 was 1.22 mm. The result is reported by the project and depends on the evaluation masks.",
+        "context": "Brain-mask overlap for the initial VoxelMorph model.",
+        "limitation": "HD95 was 1.22 mm for the evaluated masks.",
         "sourcePath": "docs/Methodology_and_Results.md"
       },
       {
@@ -492,7 +492,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
       {
         "heading": "Comparability and limits",
         "paragraphs": [
-          "The repository quality-control figure reports different counts for the classical baselines and the learned model. Treat those summary rows as reference results with different coverage. The evaluator skips cases without the required CT mask and uses a fixed voxel size for the HD95 calculation."
+          "The quality-control figure includes 180 rigid and affine cases and 125 B-spline cases. Version 2 uses 36 held-out subjects with usable masks, so these results cover different groups. The evaluator skips cases without a CT mask and uses a fixed voxel size for HD95."
         ]
       }
     ],
@@ -521,7 +521,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   },
   "fraud-stream": {
     "revision": "8e6e2ac2cb3637a0a3e5fbd11d9503cd4c8d6220",
-    "evidenceNote": "The stream replays synthetic PaySim transactions. Current availability of the historical AWS deployment is unverified.",
+    "limitations": "The stream replays synthetic PaySim transactions. Performance under real transaction traffic remains untested.",
     "flow": [
       "PaySim replay",
       "Kafka",
@@ -545,7 +545,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
       {
         "heading": "Evaluation boundaries",
         "paragraphs": [
-          "The training split and Locust workload are available in code. The source review found README estimates for model performance but no matching persisted run artifact, so this page omits those numbers and any load capacity claim. A replay and endpoint benchmark cannot establish live banking performance."
+          "The training script evaluates the models on held-out data, and the Locust workload exercises the scoring endpoint. A synthetic replay gives a way to test the pipeline under repeatable conditions."
         ]
       }
     ],
@@ -597,7 +597,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
       {
         "heading": "Evaluation boundary",
         "paragraphs": [
-          "Text overlap is a useful starting point for related titles, but it does not learn individual viewing preferences. The repository describes the recommendation method without a measured ranking-quality or user-study result."
+          "Text overlap is a useful starting point for related titles, but it does not learn individual viewing preferences. Ranking quality and usefulness to viewers were not measured."
         ]
       }
     ],
@@ -654,7 +654,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
     ]
   },
   "smartsweep": {
-    "evidenceNote": "The Semester 5 report documents classifier evaluation, electrical simulations, and system design. The repository and evidence of physical integration remain unavailable.",
+    "limitations": "The classifier and electrical signals were evaluated separately. Assembling and testing the full cleaning system were next steps.",
     "flow": [
       "ESP32-CAM photos via HTTP",
       "Laptop classifier and decision logic",
@@ -684,7 +684,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
       {
         "heading": "Simulated and designed",
         "paragraphs": [
-          "The report simulates current–voltage and power–voltage signatures under different surface conditions. The proposed ESP32 controller handles telemetry and local safety rules. A separate ESP32-CAM sends photos by HTTP to a laptop that handles inference and decisions. Controller communication uses MQTT. This is the documented architecture, independent of an operational prototype."
+          "The report simulates current–voltage and power–voltage signatures under different surface conditions. The proposed ESP32 controller handles telemetry and local safety rules. A separate ESP32-CAM sends photos by HTTP to a laptop that handles inference and decisions. Controller communication uses MQTT. The architecture was designed for a future integrated prototype."
         ]
       },
       {

@@ -1,4 +1,5 @@
 import { caseStudies } from './caseStudies.ts'
+import { profile } from './profile.ts'
 import type { CaseStudy } from './caseStudyTypes'
 import type { DomainId } from './domains'
 
@@ -9,6 +10,10 @@ export interface Project {
   slug: string
   name: string
   description?: string
+  duration?: string
+  projectType?: 'Individual project' | 'Team project'
+  ownerRole?: string
+  personalContribution?: string
   primaryDomain?: ProjectDomain
   additionalDomains: readonly ProjectDomain[]
   technologies: readonly string[]
@@ -27,7 +32,10 @@ const catalog = [
   {
     slug: "lifecheck-ai",
     name: "LifeCheck AI",
-    description: "Environmental risk dashboard for regional groundwater conditions, air quality and outdoor conditions in Indian cities.",
+    description: "LifeCheck AI brings air quality and outdoor conditions together for Indian cities. Its groundwater tools use monitoring records and LightGBM to estimate regional water quality.",
+    projectType: 'Team project',
+    ownerRole: 'Machine learning and backend development',
+    personalContribution: 'I worked on environmental data processing, feature engineering, groundwater quality forecasting, and backend integration.',
     primaryDomain: 'ai-ml',
     additionalDomains: ["software"],
     technologies: ["Next.js","FastAPI","LightGBM","Parquet","Geospatial analysis"],
@@ -51,7 +59,10 @@ const catalog = [
   {
     slug: "nexvanta",
     name: "Nexvanta",
-    description: "Inventory intelligence for cascade-aware stockout prediction, compatible substitutions and joint replenishment optimization.",
+    description: "When an item sells out, substitutions can shift that shortage to other products. Nexvanta forecasts that risk and plans stock replenishment and substitutions together.",
+    projectType: 'Individual project',
+    ownerRole: 'End-to-end development',
+    personalContribution: 'I built the stockout forecasts, substitution and replenishment optimizer, simulation, FastAPI backend, and React interface.',
     primaryDomain: 'software',
     additionalDomains: ["ai-ml"],
     technologies: ["Python","FastAPI","React","OR-Tools","TypeScript","SimPy","SQLite"],
@@ -76,7 +87,10 @@ const catalog = [
   {
     slug: "lncsignal-ad",
     name: "lncSignal-AD",
-    description: "Computational genomics research on long non-coding RNA expression associated with Alzheimer’s disease.",
+    description: "lncSignal-AD studies how long non-coding RNA expression differs in Alzheimer’s disease using blood and postmortem brain datasets.",
+    projectType: 'Team project',
+    ownerRole: 'Machine learning and bioinformatics',
+    personalContribution: 'I prepared and scaled the data, trained and tuned models, and compared their performance with cross-validation.',
     primaryDomain: 'bioinformatics-ml',
     additionalDomains: ["ai-ml"],
     technologies: ["Python","PyDESeq2","Transcriptomics","scikit-learn","SHAP"],
@@ -101,7 +115,7 @@ const catalog = [
   {
     slug: "retentra",
     name: "Retentra",
-    description: "Telecom churn and retention campaign proof of concept with a frozen holdout evaluation.",
+    description: "Retentra tests how churn predictions can help a telecom provider choose which customers to contact within a fixed campaign budget.",
     primaryDomain: 'ai-ml',
     additionalDomains: [],
     technologies: ["Python","pandas","scikit-learn","XGBoost","PyArrow"],
@@ -118,7 +132,7 @@ const catalog = [
   {
     slug: "mediguide",
     name: "MediGuide",
-    description: "Medical document question-answering with authorized retrieval, background indexing and citations that open the original page.",
+    description: "MediGuide helps readers ask questions about medical reports and trace each answer back to the original page.",
     primaryDomain: 'software',
     additionalDomains: ["ai-ml"],
     technologies: ["FastAPI","ChromaDB","Ollama","RAG","MongoDB","Groq"],
@@ -135,7 +149,11 @@ const catalog = [
   {
     slug: "variantscout",
     name: "VariantScout",
-    description: "Protein mutation ranking that combines evolutionary conservation, protein language models and structural information.",
+    description: "VariantScout ranks protein mutations by combining evolutionary conservation, ESM-2 sequence scores and structural features.",
+    duration: 'October–November 2026',
+    projectType: 'Individual project',
+    ownerRole: 'End-to-end development and computational biology research',
+    personalContribution: 'I built the mutation ranking pipeline and compared ESM-2, conservation, and structural signals on retrospective benchmarks.',
     primaryDomain: 'bioinformatics-ml',
     additionalDomains: ["ai-ml"],
     technologies: ["ESM-2","AlphaFold","ProteinGym","Biopython","Ridge regression"],
@@ -152,7 +170,7 @@ const catalog = [
   {
     slug: "fragment-fuse",
     name: "FragmentFuse",
-    description: "Multi-source business entity resolution pipeline developed for Amazon ML Challenge 2026.",
+    description: "The same business can appear under different names or addresses. FragmentFuse matches those records across datasets for Amazon ML Challenge 2026.",
     primaryDomain: 'ai-ml',
     additionalDomains: [],
     technologies: ["Python","LightGBM","RapidFuzz","Entity resolution","Feature engineering"],
@@ -169,7 +187,11 @@ const catalog = [
   {
     slug: "deepmedalign",
     name: "DeepMedAlign",
-    description: "3D CT-to-MRI image registration using classical registration methods and a deep learning model.",
+    description: "CT and MRI scans of the same subject can be misaligned. DeepMedAlign compares classical methods with a 3D neural network that warps CT volumes toward MRI.",
+    duration: profile.research.period,
+    projectType: 'Team project',
+    ownerRole: 'Deep learning and medical image registration',
+    personalContribution: 'I worked on medical image preprocessing, the 3D U-Net and spatial transformer, training optimization, loss functions, and evaluation.',
     primaryDomain: 'ai-ml',
     additionalDomains: [],
     technologies: ["PyTorch","VoxelMorph","SimpleITK","3D U-Net","CUDA"],
@@ -193,7 +215,7 @@ const catalog = [
   {
     slug: "fraud-stream",
     name: "FraudStream",
-    description: "Event-driven fraud detection and ML monitoring pipeline for streaming financial transactions.",
+    description: "FraudStream screens a stream of transactions for fraud and unusual activity, then tracks how the models behave during replay.",
     primaryDomain: 'ai-ml',
     additionalDomains: ["software"],
     technologies: ["Apache Kafka","LightGBM","Isolation Forest","FastAPI","PostgreSQL","Docker"],
@@ -210,7 +232,7 @@ const catalog = [
   {
     slug: "movie-recommendation",
     name: "Movie Search & Recommendation System",
-    description: "Content-based movie recommendations using movie metadata, text vectorization and cosine similarity.",
+    description: "Search for a film and find similar titles using the words in movie descriptions and other metadata.",
     primaryDomain: 'ai-ml',
     additionalDomains: [],
     technologies: ["Python","scikit-learn","CountVectorizer","Streamlit","Pandas","TMDB API"],
@@ -227,7 +249,7 @@ const catalog = [
   {
     slug: "crop-yield",
     name: "Crop Yield Prediction",
-    description: "Machine learning application that estimates crop yield from agricultural and environmental variables.",
+    description: "Estimate crop yield from crop, country, year, and environmental measurements using a decision tree.",
     primaryDomain: 'ai-ml',
     additionalDomains: [],
     technologies: ["Python","Decision Tree Regressor","Streamlit"],
@@ -244,7 +266,7 @@ const catalog = [
   {
     slug: "smartsweep",
     name: "SmartSweep",
-    description: "Vision-guided cleaning system for rooftop solar panels.",
+    description: "Dust can reduce solar panel output. SmartSweep explores how camera images and electrical readings could tell a rooftop cleaning system when to run.",
     primaryDomain: 'robotics',
     additionalDomains: ["ai-ml"],
     technologies: ["ESP32","ESP32-CAM","MobileNetV2","EfficientNet-Lite4","SVM","MQTT"],

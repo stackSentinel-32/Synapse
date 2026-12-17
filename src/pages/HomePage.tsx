@@ -15,7 +15,7 @@ export function HomePage() {
           </div>
           <p className="home-eyebrow">ECE undergraduate <span aria-hidden="true">·</span> {profile.institution}</p>
           <h1 id="home-title">{profile.firstName} <span>{profile.lastName}</span></h1>
-          <p className="home-description">{profile.introduction}</p>
+          <p className="home-description">{profile.homeIntroduction}</p>
           <div className="home-actions">
             <Link className="button button--solid" to="/projects">
               Explore Projects <ArrowRight size={18} aria-hidden="true" />

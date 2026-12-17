@@ -25,3 +25,10 @@ Case-study metric links point to revision-pinned sources. The four approved prev
 The DeepMedAlign cover crops four panels from the same VoxelMorph v2 example in the [verified registration figures](https://github.com/stackSentinel-32/DeepMedAlign/tree/f262d280f45dcace51e909ea8ad9dd22c8c59c82/results/figures). The figure uses the [SynthRAD2023 dataset by Thummerer et al.](https://doi.org/10.5281/zenodo.7260705), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The cover crops and resizes the original panels and adds modality labels. The visible subject code and source metadata are omitted.
 
 The LifeCheck AI cover illustrates the documented regional monitoring, groundwater quality forecast and empirical uncertainty interval. VariantScout illustrates the verified conservation, ESM-2 and structural inputs to mutation ranking.
+
+
+## Stage 10 source updates
+
+- [LifeCheck AI at ad29dc64](https://github.com/stackSentinel-32/LifeCheckAi/blob/ad29dc64bde7935305e3afdb310e869c76a4be5d/README.md) retains the groundwater build counts, Parquet index, LightGBM-based forecasting, empirical intervals, and BIS assessment. The [earlier Random Forest implementation](https://github.com/stackSentinel-32/LifeCheckAi/commit/fc9a141df77f71eb58bb2bc9d67b3b25a3850eba) classifies water quality. An [earlier AQI bias model](https://github.com/stackSentinel-32/LifeCheckAi/commit/5191768b93d7957ed94fcaf630b2acf524753eeb) used LightGBM. The CPCB station-count and linear 48-hour forecast wording was not carried into the site.
+- The DeepMedAlign dates come from the supplied résumés. Contribution and team status come from the owner's refinement notes. Its primary technical evidence remains the pinned repository, including distinct cohorts for classical methods and the learned model.
+- The NPTEL certificate shows completion of Data Analytics with Python, IIT Roorkee, January–April 2026. The [CodeChef](https://www.codechef.com/users/codo_demono) and [Codeforces](https://codeforces.com/profile/optimus_sm_08) profiles were checked on 17 December 2026.
