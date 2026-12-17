@@ -38,19 +38,26 @@ describe('Technical case studies', () => {
       .toBe('https://github.com/stackSentinel-32/LifeCheckAi/blob/42437de32fc506f11889c344de443a06b31e4bf9/README.md')
     const preview = screen.getByRole('img', { name: 'Environmental risk map in LifeCheck AI' })
     expect(preview.getAttribute('loading')).toBe('lazy')
+    expect(preview.getAttribute('src')).toBe('/images/projects/lifecheck-ai.webp')
+    expect(screen.getByText('Project evidence.')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Live demo' }).getAttribute('href'))
+      .toBe('https://life-check-ai.vercel.app/water')
   })
 
-  it('omits empty result headings and provides a system diagram where there is no image', () => {
+  it('shows a labeled cover where there is no evidence image and omits empty results', () => {
     renderArticle('movie-recommendation')
     const article = within(screen.getByRole('article'))
 
     expect(article.queryByRole('heading', { name: 'Results' })).toBeNull()
-    expect(article.queryByRole('img')).toBeNull()
+    expect(article.getByRole('img').getAttribute('src')).toBe('/images/projects/covers/movie-recommendation.webp')
+    expect(article.getByText('Conceptual illustration.')).toBeTruthy()
+    expect(article.getByText('The Streamlit demo is asleep.')).toBeTruthy()
+    expect(article.queryByRole('link', { name: 'Live demo' })).toBeNull()
     expect(article.getByText('System flow')).toBeTruthy()
   })
 
   it('navigates between projects in archive order', async () => {
-    renderArticle('lncsignal-ad')
+    renderArticle('mediguide')
     const user = userEvent.setup()
     const pagination = within(screen.getByRole('navigation', { name: 'Project pagination' }))
 
@@ -59,16 +66,16 @@ describe('Technical case studies', () => {
     expect(screen.getByRole('link', { name: 'GitHub repository' }).getAttribute('href'))
       .toBe('https://github.com/stackSentinel-32/Retentra')
 
-    await user.click(pagination.getByRole('link', { name: 'Previous project lncSignal-AD' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'lncSignal-AD' })).toBeTruthy()
+    await user.click(pagination.getByRole('link', { name: 'Previous project MediGuide' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'MediGuide' })).toBeTruthy()
   })
 
-  it('ends navigation at SmartSweep and attributes the report-backed result', () => {
+  it('links SmartSweep to the earlier experiments and attributes the report-backed result', () => {
     renderArticle('smartsweep')
     const pagination = within(screen.getByRole('navigation', { name: 'Project pagination' }))
 
-    expect(pagination.getByRole('link', { name: 'Previous project Crop Yield Prediction' })).toBeTruthy()
-    expect(pagination.queryByRole('link', { name: /next project/i })).toBeNull()
+    expect(pagination.getByRole('link', { name: 'Previous project FraudStream' })).toBeTruthy()
+    expect(pagination.getByRole('link', { name: 'Next project Movie Search & Recommendation System' })).toBeTruthy()
     expect(screen.getByText('84.8%')).toBeTruthy()
     expect(screen.getByText(/Assembling and testing the full cleaning system were next steps/)).toBeTruthy()
   })

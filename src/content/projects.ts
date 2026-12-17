@@ -5,6 +5,14 @@ import type { DomainId } from './domains'
 
 export type ProjectDomain = Exclude<DomainId, 'research'>
 
+const projectGroupLabels = {
+  selected: 'Selected engineering and research',
+  additional: 'Additional projects',
+  earlier: 'Earlier experiments',
+} as const
+
+type ProjectGroup = keyof typeof projectGroupLabels
+
 export interface Project {
   caseStudy?: CaseStudy
   slug: string
@@ -18,11 +26,16 @@ export interface Project {
   additionalDomains: readonly ProjectDomain[]
   technologies: readonly string[]
   cover?: { src: string; alt: string; width: number; height: number }
-  thumbnail?: { src: string; alt: string; sourcePath: string; width: number; height: number }
+  evidenceImage?: { src: string; alt: string; sourcePath: string; width: number; height: number }
   repository?: string
-  demo?: string
+  demo?: {
+    url: string
+    checkedOn: string
+    status: 'working' | 'unavailable'
+    note?: string
+  }
   sources?: readonly { label: string; url?: string }[]
-  order: number
+  group: ProjectGroup
   verification?: 'readme' | 'owner-summary' | 'pending'
 }
 
@@ -40,8 +53,8 @@ const catalog = [
     additionalDomains: ["software"],
     technologies: ["Next.js","FastAPI","LightGBM","Parquet","Geospatial analysis"],
     repository: github + 'LifeCheckAi',
-    thumbnail: {
-      src: '/images/projects/lifecheck-ai.png',
+    evidenceImage: {
+      src: '/images/projects/lifecheck-ai.webp',
       alt: "Environmental risk map in LifeCheck AI",
       sourcePath: 'lifecheckai/screenshots/risk-map.png',
       width: 1024,
@@ -53,7 +66,13 @@ const catalog = [
       width: 1200,
       height: 600,
     },
-    order: 1,
+    demo: {
+      url: 'https://life-check-ai.vercel.app/water',
+      checkedOn: '2026-12-17',
+      status: 'working',
+      note: 'The groundwater dashboard may take a moment to load.',
+    },
+    group: 'selected',
     verification: 'readme',
   },
   {
@@ -67,21 +86,25 @@ const catalog = [
     additionalDomains: ["ai-ml"],
     technologies: ["Python","FastAPI","React","OR-Tools","TypeScript","SimPy","SQLite"],
     repository: github + 'Nexvanta',
-    thumbnail: {
-      src: '/images/projects/nexvanta.png',
+    evidenceImage: {
+      src: '/images/projects/nexvanta.webp',
       alt: "Inventory intelligence view in Nexvanta",
       sourcePath: 'docs/screenshots/02_inventory.png',
       width: 1440,
       height: 900,
     },
-    demo: 'https://stockrescue-production.up.railway.app/',
     cover: {
       src: '/images/projects/covers/nexvanta.webp',
       alt: 'Nexvanta Risk Intelligence screenshot showing a conditional stockout scenario',
       width: 1200,
       height: 750,
     },
-    order: 2,
+    demo: {
+      url: 'https://stockrescue-production.up.railway.app/',
+      checkedOn: '2026-12-17',
+      status: 'working',
+    },
+    group: 'selected',
     verification: 'readme',
   },
   {
@@ -95,8 +118,8 @@ const catalog = [
     additionalDomains: ["ai-ml"],
     technologies: ["Python","PyDESeq2","Transcriptomics","scikit-learn","SHAP"],
     repository: github + 'lncRNA-Alzheimers-Biomarkers',
-    thumbnail: {
-      src: '/images/projects/lncsignal-ad.png',
+    evidenceImage: {
+      src: '/images/projects/lncsignal-ad.webp',
       alt: "Overview of the lncSignal-AD research dashboard",
       sourcePath: 'docs/dashboard_overview.png',
       width: 1422,
@@ -108,42 +131,36 @@ const catalog = [
       width: 1200,
       height: 600,
     },
-    order: 3,
+    group: 'selected',
     sources: [{ label: 'Dependency manifest', url: github + 'lncRNA-Alzheimers-Biomarkers/blob/main/requirements.txt' }],
     verification: 'readme',
   },
   {
-    slug: "retentra",
-    name: "Retentra",
-    description: "Retentra tests how churn predictions can help a telecom provider choose which customers to contact within a fixed campaign budget.",
+    slug: "deepmedalign",
+    name: "DeepMedAlign",
+    description: "CT and MRI scans of the same subject can be misaligned. DeepMedAlign compares classical methods with a 3D neural network that warps CT volumes toward MRI.",
+    duration: profile.research.period,
+    projectType: 'Team project',
+    ownerRole: 'Deep learning and medical image registration',
+    personalContribution: 'I worked on medical image preprocessing, the 3D U-Net and spatial transformer, training optimization, loss functions, and evaluation.',
     primaryDomain: 'ai-ml',
     additionalDomains: [],
-    technologies: ["Python","pandas","scikit-learn","XGBoost","PyArrow"],
-    repository: github + 'Retentra',
-    cover: {
-      src: '/images/projects/covers/retentra.webp',
-      alt: 'Conceptual diagram of customer data flowing through churn prediction to retention planning',
-      width: 1200,
-      height: 432,
+    technologies: ["PyTorch","VoxelMorph","SimpleITK","3D U-Net","CUDA"],
+    repository: github + 'DeepMedAlign',
+    evidenceImage: {
+      src: '/images/projects/deepmedalign.webp',
+      alt: "Quality-control visualization from DeepMedAlign",
+      sourcePath: 'results/figures/qc_dashboard.png',
+      width: 3179,
+      height: 2163,
     },
-    order: 4,
-    verification: 'readme',
-  },
-  {
-    slug: "mediguide",
-    name: "MediGuide",
-    description: "MediGuide helps readers ask questions about medical reports and trace each answer back to the original page.",
-    primaryDomain: 'software',
-    additionalDomains: ["ai-ml"],
-    technologies: ["FastAPI","ChromaDB","Ollama","RAG","MongoDB","Groq"],
-    repository: github + 'MediGuide',
     cover: {
-      src: '/images/projects/covers/mediguide.webp',
-      alt: 'Conceptual diagram of medical document retrieval and page citations',
+      src: '/images/projects/covers/deepmedalign.webp',
+      alt: 'Four matching slices from an authentic DeepMedAlign example: fixed MRI, moving CT, registered CT, and difference map',
       width: 1200,
       height: 600,
     },
-    order: 5,
+    group: 'selected',
     verification: 'readme',
   },
   {
@@ -164,7 +181,47 @@ const catalog = [
       width: 1200,
       height: 600,
     },
-    order: 6,
+    demo: {
+      url: 'https://variantscout-evmbwb674abwont6x3udqx.streamlit.app/',
+      checkedOn: '2026-12-17',
+      status: 'unavailable',
+      note: 'The Streamlit demo is asleep.',
+    },
+    group: 'selected',
+    verification: 'readme',
+  },
+  {
+    slug: "mediguide",
+    name: "MediGuide",
+    description: "MediGuide helps readers ask questions about medical reports and trace each answer back to the original page.",
+    primaryDomain: 'software',
+    additionalDomains: ["ai-ml"],
+    technologies: ["FastAPI","ChromaDB","Ollama","RAG","MongoDB","Groq"],
+    repository: github + 'MediGuide',
+    cover: {
+      src: '/images/projects/covers/mediguide.webp',
+      alt: 'Conceptual diagram of medical document retrieval and page citations',
+      width: 1200,
+      height: 600,
+    },
+    group: 'selected',
+    verification: 'readme',
+  },
+  {
+    slug: "retentra",
+    name: "Retentra",
+    description: "Retentra tests how churn predictions can help a telecom provider choose which customers to contact within a fixed campaign budget.",
+    primaryDomain: 'ai-ml',
+    additionalDomains: [],
+    technologies: ["Python","pandas","scikit-learn","XGBoost","PyArrow"],
+    repository: github + 'Retentra',
+    cover: {
+      src: '/images/projects/covers/retentra.webp',
+      alt: 'Conceptual diagram of customer data flowing through churn prediction to retention planning',
+      width: 1200,
+      height: 432,
+    },
+    group: 'additional',
     verification: 'readme',
   },
   {
@@ -181,35 +238,7 @@ const catalog = [
       width: 1200,
       height: 514,
     },
-    order: 7,
-    verification: 'readme',
-  },
-  {
-    slug: "deepmedalign",
-    name: "DeepMedAlign",
-    description: "CT and MRI scans of the same subject can be misaligned. DeepMedAlign compares classical methods with a 3D neural network that warps CT volumes toward MRI.",
-    duration: profile.research.period,
-    projectType: 'Team project',
-    ownerRole: 'Deep learning and medical image registration',
-    personalContribution: 'I worked on medical image preprocessing, the 3D U-Net and spatial transformer, training optimization, loss functions, and evaluation.',
-    primaryDomain: 'ai-ml',
-    additionalDomains: [],
-    technologies: ["PyTorch","VoxelMorph","SimpleITK","3D U-Net","CUDA"],
-    repository: github + 'DeepMedAlign',
-    thumbnail: {
-      src: '/images/projects/deepmedalign.png',
-      alt: "Quality-control visualization from DeepMedAlign",
-      sourcePath: 'results/figures/qc_dashboard.png',
-      width: 3179,
-      height: 2163,
-    },
-    cover: {
-      src: '/images/projects/covers/deepmedalign.webp',
-      alt: 'Four matching slices from an authentic DeepMedAlign example: fixed MRI, moving CT, registered CT, and difference map',
-      width: 1200,
-      height: 600,
-    },
-    order: 8,
+    group: 'additional',
     verification: 'readme',
   },
   {
@@ -226,41 +255,13 @@ const catalog = [
       width: 1200,
       height: 600,
     },
-    order: 9,
-    verification: 'readme',
-  },
-  {
-    slug: "movie-recommendation",
-    name: "Movie Search & Recommendation System",
-    description: "Search for a film and find similar titles using the words in movie descriptions and other metadata.",
-    primaryDomain: 'ai-ml',
-    additionalDomains: [],
-    technologies: ["Python","scikit-learn","CountVectorizer","Streamlit","Pandas","TMDB API"],
-    repository: github + 'movie_search_and_recommendation_sytem',
-    cover: {
-      src: '/images/projects/covers/movie-recommendation.webp',
-      alt: 'Conceptual movie artwork alongside a metadata vectorization and similarity workflow',
-      width: 1200,
-      height: 600,
+    demo: {
+      url: 'http://13.49.244.196:8501/',
+      checkedOn: '2026-12-17',
+      status: 'unavailable',
+      note: 'The Streamlit monitor was deployed on AWS EC2. It currently opens but fails while displaying the fraud metrics.',
     },
-    order: 10,
-    verification: 'readme',
-  },
-  {
-    slug: "crop-yield",
-    name: "Crop Yield Prediction",
-    description: "Estimate crop yield from crop, country, year, and environmental measurements using a decision tree.",
-    primaryDomain: 'ai-ml',
-    additionalDomains: [],
-    technologies: ["Python","Decision Tree Regressor","Streamlit"],
-    repository: github + 'crop_yeild',
-    cover: {
-      src: '/images/projects/covers/crop-yield.webp',
-      alt: 'Conceptual field heatmap and decision tree workflow for estimating crop yield',
-      width: 1200,
-      height: 600,
-    },
-    order: 11,
+    group: 'additional',
     verification: 'readme',
   },
   {
@@ -277,14 +278,67 @@ const catalog = [
       width: 1200,
       height: 667,
     },
-    order: 12,
+    group: 'additional',
     verification: 'owner-summary',
+  },
+  {
+    slug: "movie-recommendation",
+    name: "Movie Search & Recommendation System",
+    description: "Search for a film and find similar titles using the words in movie descriptions and other metadata.",
+    primaryDomain: 'ai-ml',
+    additionalDomains: [],
+    technologies: ["Python","scikit-learn","CountVectorizer","Streamlit","Pandas","TMDB API"],
+    repository: github + 'movie_search_and_recommendation_sytem',
+    cover: {
+      src: '/images/projects/covers/movie-recommendation.webp',
+      alt: 'Conceptual movie artwork alongside a metadata vectorization and similarity workflow',
+      width: 1200,
+      height: 600,
+    },
+    demo: {
+      url: 'https://piyush-sm-08-movie-search-and-recommendation-syte-srcapp-fq9f66.streamlit.app/',
+      checkedOn: '2026-12-17',
+      status: 'unavailable',
+      note: 'The Streamlit demo is asleep.',
+    },
+    group: 'earlier',
+    verification: 'readme',
+  },
+  {
+    slug: "crop-yield",
+    name: "Crop Yield Prediction",
+    description: "Estimate crop yield from crop, country, year, and environmental measurements using a decision tree.",
+    primaryDomain: 'ai-ml',
+    additionalDomains: [],
+    technologies: ["Python","Decision Tree Regressor","Streamlit"],
+    repository: github + 'crop_yeild',
+    cover: {
+      src: '/images/projects/covers/crop-yield.webp',
+      alt: 'Conceptual field heatmap and decision tree workflow for estimating crop yield',
+      width: 1200,
+      height: 600,
+    },
+    demo: {
+      url: 'https://cropyeild-t5vtrk7vu3dsdq7luzt6sb.streamlit.app/',
+      checkedOn: '2026-12-17',
+      status: 'unavailable',
+      note: 'The Streamlit demo is asleep.',
+    },
+    group: 'earlier',
+    verification: 'readme',
   },
 ] as const satisfies readonly Project[]
 
 export type ProjectSlug = typeof catalog[number]['slug']
 
-export const projects: readonly Project[] = catalog.map((project) => ({
-  ...project,
-  caseStudy: caseStudies[project.slug],
+const projectGroupIds = Object.keys(projectGroupLabels) as ProjectGroup[]
+
+export const projectGroups = projectGroupIds.map((id) => ({
+  id,
+  label: projectGroupLabels[id],
+  projects: catalog
+    .filter((project) => project.group === id)
+    .map((project): Project => ({ ...project, caseStudy: caseStudies[project.slug] })),
 }))
+
+export const projects: readonly Project[] = projectGroups.flatMap((group) => group.projects)

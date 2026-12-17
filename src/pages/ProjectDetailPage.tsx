@@ -13,7 +13,10 @@ export function ProjectDetailPage() {
   const project = projects[index]
   const study = project?.caseStudy
   const repository = project?.repository
-  const demo = study?.demoVerified ? project?.demo : undefined
+  const demo = project?.demo
+  const demoUrl = demo?.status === 'working' ? demo.url : undefined
+  const figure = project?.evidenceImage ?? project?.cover
+  const figureLabel = project?.evidenceImage ? 'Project evidence' : 'Conceptual illustration'
   const technologies = project?.technologies ?? []
   const domain = domains.find(({ id }) => id === project?.primaryDomain)
   const previous = project && projects[index - 1]
@@ -42,25 +45,28 @@ export function ProjectDetailPage() {
                 {technologies.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
             )}
-            {(repository || demo) && (
+            {(repository || demoUrl) && (
               <div className="project-detail-actions">
                 {repository && (
                   <a className="button button--solid" href={repository} target="_blank" rel="noopener noreferrer">
                     GitHub repository <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
-                {demo && (
-                  <a className="button" href={demo} target="_blank" rel="noopener noreferrer">
+                {demoUrl && (
+                  <a className="button" href={demoUrl} target="_blank" rel="noopener noreferrer">
                     Live demo <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
               </div>
             )}
+            {demo?.note && <p className="project-note">{demo.note}</p>}
           </header>
-          {project?.thumbnail && (
-            <figure className="article-figure">
-              <img src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy" decoding="async" />
-              <figcaption>{project.thumbnail.alt}.</figcaption>
+          {figure && (
+            <figure className={project?.evidenceImage ? 'article-figure' : 'article-figure article-illustration'}>
+              <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+              <figcaption>
+                <strong>{figureLabel}.</strong>{project?.evidenceImage && ` ${figure.alt}.`}
+              </figcaption>
             </figure>
           )}
           {study?.flow && (

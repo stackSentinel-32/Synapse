@@ -33,6 +33,10 @@
   margin: var(--space-6) 0 0;
 }
 
+.article-illustration {
+  max-inline-size: 46rem;
+}
+
 .article-figure img {
   display: block;
   width: 100%;

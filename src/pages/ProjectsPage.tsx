@@ -3,20 +3,27 @@ import { Link, useSearchParams } from 'react-router'
 import { PageContainer } from '../components/layout/PageContainer'
 import { PageHeading } from '../components/ui/PageHeading'
 import { domains } from '../content/domains'
-import { projects } from '../content/projects'
+import { projectGroups, projects } from '../content/projects'
 import type { Project, ProjectDomain } from '../content/projects'
 import './projects.css'
 
 const projectDomains = domains.filter((domain) => domain.id !== 'research')
-const orderedProjects = [...projects].sort((a, b) => a.order - b.order)
+const domainLabels = new Map(projectDomains.map(({ id, label }) => [id, label]))
 
-function ProjectCard({ project, eager }: { project: Project; eager: boolean }) {
+function normalizeSearch(value: string) {
+  return value.trim().toLowerCase().replace(/\s*\/\s*/g, '/')
+}
+
+function findDomainLabel(id: ProjectDomain | undefined) {
+  return id ? domainLabels.get(id) : undefined
+}
+
+function ProjectCard({ project, eager, grouped }: { project: Project; eager: boolean; grouped: boolean }) {
   const { slug, name, description, primaryDomain, additionalDomains, technologies, repository } = project
-  const media = project.cover ?? project.thumbnail
-  const labels = [primaryDomain, ...additionalDomains].flatMap((id) => {
-    const domain = projectDomains.find((entry) => entry.id === id)
-    return domain ? [domain.label] : []
-  })
+  const media = project.cover ?? project.evidenceImage
+  const label = findDomainLabel(primaryDomain)
+  const secondary = additionalDomains.map(findDomainLabel).filter(Boolean).join(' · ')
+  const Title = grouped ? 'h3' : 'h2'
 
   return (
     <article className="project-card" aria-labelledby={`project-${slug}`}>
@@ -33,14 +40,15 @@ function ProjectCard({ project, eager }: { project: Project; eager: boolean }) {
         </div>
       )}
       <div className="project-card-body">
-        {labels.length > 0 && <p className="project-domain">{labels.join(' · ')}</p>}
-        <h2 id={`project-${slug}`}>{name}</h2>
+        {label && <p className="project-domain">{label}</p>}
+        <Title id={`project-${slug}`}>{name}</Title>
         {description && <p className="project-description">{description}</p>}
         {technologies.length > 0 && (
           <ul className="technology-list" aria-label="Technologies">
             {technologies.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}
           </ul>
         )}
+        {secondary && <p className="project-secondary">Also in {secondary}</p>}
         <div className="project-card-actions">
           <Link className="text-link" to={`/projects/${slug}`} aria-label={`View project: ${name}`}>
             View Project <ArrowRight size={16} aria-hidden="true" />
@@ -60,14 +68,31 @@ export function ProjectsPage() {
   const [params, setParams] = useSearchParams()
   const filter = projectDomains.find(({ id }) => id === params.get('domain'))?.id
   const query = params.get('q') ?? ''
-  const search = query.trim().toLowerCase()
+  const search = normalizeSearch(query)
 
-  const visibleProjects = orderedProjects.filter((project) => {
-    const inDomain = !filter || project.primaryDomain === filter || project.additionalDomains.includes(filter)
-    const matchesQuery = [project.name, project.description ?? '', ...project.technologies]
-      .some((value) => value.toLowerCase().includes(search))
-    return inDomain && matchesQuery
-  })
+  const matchesSearch = (project: Project) => [
+    project.name,
+    project.description,
+    project.primaryDomain,
+    findDomainLabel(project.primaryDomain),
+    ...project.additionalDomains,
+    ...project.additionalDomains.map(findDomainLabel),
+    ...project.technologies,
+  ].some((value) => value !== undefined && normalizeSearch(value).includes(search))
+
+  const visibleProjects = projects.filter((project) =>
+    (!filter || project.primaryDomain === filter) && matchesSearch(project))
+  const showGroups = !filter && !search
+
+  function renderGrid(entries: readonly Project[], grouped: boolean) {
+    return (
+      <div className="project-grid">
+        {entries.map((project) => (
+          <ProjectCard key={project.slug} project={project} grouped={grouped} eager={project === visibleProjects[0]} />
+        ))}
+      </div>
+    )
+  }
 
   function updateFilter(domain?: ProjectDomain) {
     const next = new URLSearchParams(params)
@@ -103,19 +128,22 @@ export function ProjectsPage() {
             <input
               id="project-search"
               type="search"
-              placeholder="Name, description or technology"
+              placeholder="Name, domain or technology"
               value={query}
               onChange={(event) => updateSearch(event.target.value)}
             />
           </div>
         </div>
-        <div className="project-filters" role="group" aria-label="Filter by domain">
-          <button className="button" type="button" aria-pressed={!filter} onClick={() => updateFilter()}>All</button>
-          {projectDomains.map(({ id, label }) => (
-            <button key={id} className="button" type="button" aria-pressed={filter === id} onClick={() => updateFilter(id)}>
-              {label}
-            </button>
-          ))}
+        <div className="project-filter-control">
+          <p id="project-focus-label">Primary project focus</p>
+          <div className="project-filters" role="group" aria-labelledby="project-focus-label">
+            <button className="button" type="button" aria-pressed={!filter} onClick={() => updateFilter()}>All</button>
+            {projectDomains.map(({ id, label }) => (
+              <button key={id} className="button" type="button" aria-pressed={filter === id} onClick={() => updateFilter(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
       <div className="project-results">
@@ -124,12 +152,13 @@ export function ProjectsPage() {
           <button type="button" className="text-link project-reset" onClick={resetFilters}>Clear filters</button>
         )}
       </div>
-      {visibleProjects.length ? (
-        <div className="project-grid">
-          {visibleProjects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} eager={index === 0} />
-          ))}
-        </div>
+      {showGroups ? projectGroups.map((group) => (
+        <section className="project-group" key={group.id} aria-labelledby={`project-group-${group.id}`}>
+          <h2 id={`project-group-${group.id}`}>{group.label}</h2>
+          {renderGrid(group.projects, true)}
+        </section>
+      )) : visibleProjects.length ? (
+        renderGrid(visibleProjects, false)
       ) : (
         <div className="project-empty">
           <h2>No matching projects</h2>

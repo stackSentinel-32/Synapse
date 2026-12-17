@@ -1,6 +1,5 @@
 export interface CaseStudy {
   revision?: string
-  demoVerified?: boolean
   limitations?: string
   flow?: readonly string[]
   sections: readonly {

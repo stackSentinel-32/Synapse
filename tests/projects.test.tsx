@@ -10,15 +10,15 @@ const approved = [
   ['lifecheck-ai', 'LifeCheck AI'],
   ['nexvanta', 'Nexvanta'],
   ['lncsignal-ad', 'lncSignal-AD'],
-  ['retentra', 'Retentra'],
-  ['mediguide', 'MediGuide'],
-  ['variantscout', 'VariantScout'],
-  ['fragment-fuse', 'FragmentFuse'],
   ['deepmedalign', 'DeepMedAlign'],
+  ['variantscout', 'VariantScout'],
+  ['mediguide', 'MediGuide'],
+  ['retentra', 'Retentra'],
+  ['fragment-fuse', 'FragmentFuse'],
   ['fraud-stream', 'FraudStream'],
+  ['smartsweep', 'SmartSweep'],
   ['movie-recommendation', 'Movie Search & Recommendation System'],
   ['crop-yield', 'Crop Yield Prediction'],
-  ['smartsweep', 'SmartSweep'],
 ]
 
 function CurrentUrl() {
@@ -39,6 +39,8 @@ describe('Project archive', () => {
     renderAt()
 
     expect(projectNames()).toEqual(approved.map(([, name]) => name))
+    expect(['Selected engineering and research', 'Additional projects', 'Earlier experiments'].map((name) =>
+      within(screen.getByRole('region', { name })).getAllByRole('article').length)).toEqual([6, 4, 2])
     expect(screen.getByRole('status').textContent).toBe('12 projects')
     expect(screen.getAllByRole('link', { name: /^View project:/ }).map((link) => link.getAttribute('href')))
       .toEqual(approved.map(([slug]) => '/projects/' + slug))
@@ -57,9 +59,9 @@ describe('Project archive', () => {
   })
 
   it.each([
-    ['AI / ML', 'ai-ml', approved.map(([, name]) => name)],
+    ['AI / ML', 'ai-ml', ['LifeCheck AI', 'DeepMedAlign', 'Retentra', 'FragmentFuse', 'FraudStream', 'Movie Search & Recommendation System', 'Crop Yield Prediction']],
     ['Bioinformatics + ML', 'bioinformatics-ml', ['lncSignal-AD', 'VariantScout']],
-    ['Software', 'software', ['LifeCheck AI', 'Nexvanta', 'MediGuide', 'FraudStream']],
+    ['Software', 'software', ['Nexvanta', 'MediGuide']],
     ['Robotics', 'robotics', ['SmartSweep']],
   ])('filters %s and writes its domain to the URL', async (label, id, names) => {
     renderAt()
@@ -68,6 +70,7 @@ describe('Project archive', () => {
     await userEvent.click(filter)
 
     expect(projectNames()).toEqual(names)
+    expect(screen.getByRole('status').textContent).toBe(names.length === 1 ? '1 project' : names.length + ' projects')
     expect(filter.getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByLabelText('Current URL').textContent).toBe('/projects?domain=' + id)
   })
@@ -85,14 +88,16 @@ describe('Project archive', () => {
   })
 
   it('hydrates combined search and filtering from the URL and can reset both', async () => {
-    renderAt('/projects?domain=software&q=lightgbm')
+    renderAt('/projects?domain=software&q=ai%2Fml')
 
-    expect(projectNames()).toEqual(['LifeCheck AI', 'FraudStream'])
+    expect(projectNames()).toEqual(['Nexvanta', 'MediGuide'])
     expect(screen.getByRole('button', { name: 'Software' }).getAttribute('aria-pressed')).toBe('true')
-    expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('lightgbm')
-    await userEvent.click(screen.getByRole('button', { name: 'Robotics' }))
+    expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('ai/ml')
+    await userEvent.click(screen.getByRole('button', { name: 'Bioinformatics + ML' }))
+    expect(projectNames()).toEqual(['lncSignal-AD', 'VariantScout'])
+    await userEvent.type(screen.getByRole('searchbox'), ' no matches')
     expect(screen.getByRole('heading', { name: 'No matching projects' })).toBeTruthy()
-    expect(screen.getByLabelText('Current URL').textContent).toBe('/projects?domain=robotics&q=lightgbm')
+    expect(screen.getByLabelText('Current URL').textContent).toBe('/projects?domain=bioinformatics-ml&q=ai%2Fml+no+matches')
 
     await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
     expect(projectNames()).toHaveLength(12)
@@ -127,7 +132,8 @@ describe('Project detail routes', () => {
 
     expect(screen.getByRole('link', { name: 'GitHub repository' }).getAttribute('href'))
       .toBe('https://github.com/stackSentinel-32/Nexvanta')
-    expect(screen.queryByRole('link', { name: 'Live demo' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Live demo' }).getAttribute('href'))
+      .toBe('https://stockrescue-production.up.railway.app/')
     expect(screen.getByRole('link', { name: 'Project README and documented demo' }).getAttribute('href'))
       .toBe('https://github.com/stackSentinel-32/Nexvanta/blob/e95d6d0563830d187ce78c285662d1c5c92e0f9e/README.md')
     expect(screen.getByText('SimPy')).toBeTruthy()
