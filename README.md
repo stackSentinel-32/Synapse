@@ -19,6 +19,6 @@ Edit the typed records in `src/content/`. [Content guide](docs/CONTENT_GUIDE.md)
 
 ## Deployment
 
-SYNAPSE runs on the existing Vercel Hobby project. The production branch is `main`. [Live site](https://piyush-synapse.vercel.app/) · [GitHub repository](https://github.com/stackSentinel-32/portfolio.dev)
+SYNAPSE runs on the existing Vercel Hobby project. The production branch is `main`. [Live site](https://piyushmadheshiya.vercel.app/) · [GitHub repository](https://github.com/stackSentinel-32/portfolio.dev)
 
 For updates, run the checks above, push a topic branch, and review its Vercel preview. Merge into `main` when ready, then verify the public deployment. The build emits route-specific HTML, a sitemap, and a custom 404. Vercel previews use noindex. [Content and release guide](docs/CONTENT_GUIDE.md)

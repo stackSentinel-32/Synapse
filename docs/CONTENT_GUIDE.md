@@ -17,6 +17,6 @@ Keep private references in `_owner_inputs/`, outside `public/`. Confirm `git ls-
 
 ## Deploy updates
 
-The GitHub repository is `stackSentinel-32/portfolio.dev`. Production is served by the `piyush-synapse` Vercel Hobby project, which builds `main` with `npm ci`, `npm run build`, and output `dist`. [Live site](https://piyush-synapse.vercel.app/) · [Repository](https://github.com/stackSentinel-32/portfolio.dev)
+The GitHub repository is `stackSentinel-32/portfolio.dev`. Production is served by the `piyushmadheshiya` Vercel Hobby project, which builds `main` with `npm ci`, `npm run build`, and output `dist`. [Live site](https://piyushmadheshiya.vercel.app/) · [Repository](https://github.com/stackSentinel-32/portfolio.dev)
 
 Push a topic branch and review the preview for that commit. After merging into `main`, verify the public site, direct case-study URLs, canonical tags, sitemap, and PDF. Published routes have their own HTML files. Unknown routes use the 404 page. Production uses the provider’s production hostname or an explicitly configured `SITE_URL`. Preview builds suppress indexing.
