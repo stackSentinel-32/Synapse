@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { PageContainer } from './PageContainer'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 const navigation = [
   { to: '/', label: 'Home' },
@@ -68,6 +69,7 @@ export function SiteHeader() {
             <FileText aria-hidden="true" size={16} />
             Résumé
           </NavLink>
+          <ThemeToggle />
           <button
             ref={menuButton}
             type="button"

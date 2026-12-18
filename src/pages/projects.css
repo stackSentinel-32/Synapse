@@ -42,8 +42,9 @@
   align-items: center;
   gap: var(--space-2);
   padding-inline: var(--space-3);
-  border: 1px solid #a1b5a8;
+  border: 1px solid var(--color-input-border);
   border-radius: var(--radius-control);
+  background: var(--color-input-bg);
   color: var(--color-primary);
 }
 
@@ -69,7 +70,12 @@
 }
 
 .project-search input::placeholder {
-  color: var(--color-secondary);
+  color: var(--color-muted);
+}
+
+.project-search input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text);
+  box-shadow: 0 0 0 1000px var(--color-input-bg) inset;
 }
 
 .project-filters,
@@ -84,9 +90,9 @@
 
 .project-filters .button[aria-pressed='true'],
 .project-filters .button[aria-pressed='true']:hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-background);
+  border-color: var(--color-button-solid-bg);
+  background: var(--color-button-solid-bg);
+  color: var(--color-button-solid-text);
 }
 
 .project-results {
@@ -127,9 +133,9 @@
   display: flex;
   min-inline-size: 0;
   flex-direction: column;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: 0.625rem;
-  background: #fbfbf7;
+  background: var(--color-card);
 }
 
 .project-card-media {
@@ -139,7 +145,7 @@
   border-block-end: 1px solid var(--color-border);
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;
-  background: #efeeeb;
+  background: var(--color-media-frame);
 }
 
 .project-card-media img {
@@ -197,8 +203,9 @@
 
 .technology-list li {
   padding: 0.125rem 0.5rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-control);
+  background: var(--color-tag-bg);
   color: var(--color-secondary);
   font-size: 0.75rem;
 }
@@ -225,8 +232,9 @@
 
 .project-empty {
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-control);
+  background: var(--color-empty-bg);
 }
 
 .project-empty p,

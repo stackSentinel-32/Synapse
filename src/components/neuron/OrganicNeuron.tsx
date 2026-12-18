@@ -28,14 +28,14 @@ export function OrganicNeuron() {
       <svg className="neuron-art" viewBox="0 0 700 520" aria-hidden="true">
         <defs>
           <radialGradient id={pigment} cx="48%" cy="48%" r="58%">
-            <stop offset="0" stopColor="#eef4d3" />
-            <stop offset=".36" stopColor="#a5c795" />
-            <stop offset=".76" stopColor="#649d81" />
-            <stop offset="1" stopColor="#33745b" />
+            <stop offset="0" className="neuron-soma-stop-0" />
+            <stop offset=".36" className="neuron-soma-stop-1" />
+            <stop offset=".76" className="neuron-soma-stop-2" />
+            <stop offset="1" className="neuron-soma-stop-3" />
           </radialGradient>
           <linearGradient id={cell} x1="0" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox">
-            <stop stopColor="#a4bea5" />
-            <stop offset="1" stopColor="#508e74" />
+            <stop className="neuron-cell-stop-0" />
+            <stop offset="1" className="neuron-cell-stop-1" />
           </linearGradient>
         </defs>
         <ellipse className="neuron-guide" cx="354" cy="259" rx="138" ry="132" transform="rotate(-16 354 259)" />

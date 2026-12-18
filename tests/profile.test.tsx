@@ -34,7 +34,7 @@ it('shows the approved public résumé with a direct viewer and download', () =>
   expect(page.getByRole('heading', { name: 'Research experience' })).toBeTruthy()
   const view = page.getByRole('link', { name: 'View résumé' })
   const download = page.getByRole('link', { name: 'Download PDF' })
-  expect(download.getAttribute('href')).toBe('/resume/piyush-madheshiya-ai-resume.pdf')
+  expect(download.getAttribute('href')).toBe('/resume/piyush_ai_resume.pdf')
   expect(view.getAttribute('href')).toBe(download.getAttribute('href'))
   expect(view.getAttribute('target')).toBe('_blank')
   expect(page.queryByRole('link', { name: /google drive/i })).toBeNull()

@@ -19,9 +19,61 @@
   --color-background: #F8F8F3;
   --color-primary: #245C47;
   --color-surface: #E8EFE5;
+  --color-surface-elevated: #eff3eb;
+  --color-surface-hover: #E8EFE5;
+  --color-card: #fbfbf7;
+  --color-media-frame: #efeeeb;
+  --color-figure-bg: var(--color-surface);
+  --color-tag-bg: transparent;
+  --color-empty-bg: transparent;
   --color-text: #172923;
-  --color-border: #D9E2D8;
   --color-secondary: #52635B;
+  --color-muted: #52635B;
+  --color-border: #D9E2D8;
+  --color-border-strong: #D9E2D8;
+  --color-input-bg: transparent;
+  --color-input-border: #a1b5a8;
+  --color-accent-interactive: #245C47;
+  --color-accent-hover: #245C47;
+  --color-accent-surface: #E8EFE5;
+  --color-button-solid-bg: var(--color-primary);
+  --color-button-solid-hover: var(--color-primary);
+  --color-button-solid-home-hover: #1b4938;
+  --color-button-solid-text: var(--color-background);
+  --color-social-hover-bg: var(--color-background);
+  --color-selection-bg: #d4e4d8;
+  --color-selection-text: #172923;
+
+  --portrait-backdrop: #dce8da;
+  --portrait-placeholder-border: #bacfbf;
+  --portrait-placeholder-start: #edf2e9;
+  --portrait-placeholder-end: #c4d8c6;
+  --portrait-placeholder-ring: #a5beab;
+  --contour-stroke: #c2d3c6;
+  --contour-fill: #e6eee4;
+  --contour-fill-opacity: 0.68;
+
+  --neuron-guide: #a8c6b3;
+  --neuron-dendrite-fill: #c2d6c7;
+  --neuron-dendrite-stroke: #adc8b8;
+  --neuron-dendrite-root: #94b7a5;
+  --neuron-branch: #58977e;
+  --neuron-branch-active: var(--color-primary);
+  --neuron-tip-fill: #6ba988;
+  --neuron-tip-stroke: #3b7d60;
+  --neuron-tip-active: var(--color-primary);
+  --neuron-tip-halo: #aecdb4;
+  --neuron-soma-stroke: #74a48d;
+  --neuron-soma-0: #eef4d3;
+  --neuron-soma-1: #a5c795;
+  --neuron-soma-2: #649d81;
+  --neuron-soma-3: #33745b;
+  --neuron-cell-0: #a4bea5;
+  --neuron-cell-1: #508e74;
+  --neuron-pill-bg: #eff3eb;
+  --neuron-pill-border: #becfc2;
+  --neuron-pill-hover-bg: #dceadd;
+  --neuron-pill-hover-border: var(--color-primary);
 
   --font-body: Inter, system-ui, sans-serif;
   --font-heading: Manrope, system-ui, sans-serif;
@@ -46,5 +98,88 @@
   --radius-circle: 50%;
   --duration-fast: 160ms;
   --duration-normal: 240ms;
+  --duration-theme: 200ms;
   --focus-ring: 2px solid var(--color-primary);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #111318;
+  --color-primary: #A6B4F5;
+  --color-surface: #15181E;
+  --color-surface-elevated: #20242D;
+  --color-surface-hover: #222630;
+  --color-card: #1A1D24;
+  --color-media-frame: #181B22;
+  --color-figure-bg: #181B22;
+  --color-tag-bg: #20242D;
+  --color-empty-bg: #15181E;
+  --color-text: #F1F2F5;
+  --color-secondary: #A3A9B6;
+  --color-muted: #9299A8;
+  --color-border: #292D36;
+  --color-border-strong: #303542;
+  --color-input-bg: #15181E;
+  --color-input-border: #5E677D;
+  --color-accent-interactive: #8496DA;
+  --color-accent-hover: #C3CCFF;
+  --color-accent-surface: #252D45;
+  --color-button-solid-bg: #A6B4F5;
+  --color-button-solid-hover: #C3CCFF;
+  --color-button-solid-home-hover: #C3CCFF;
+  --color-button-solid-text: #111318;
+  --color-social-hover-bg: #222630;
+  --color-selection-bg: #2D3856;
+  --color-selection-text: #F1F2F5;
+
+  --portrait-backdrop: #20242D;
+  --portrait-placeholder-border: #303542;
+  --portrait-placeholder-start: #1A1D24;
+  --portrait-placeholder-end: #252D45;
+  --portrait-placeholder-ring: #3B445A;
+  --contour-stroke: #292D36;
+  --contour-fill: #15181E;
+  --contour-fill-opacity: 0.92;
+
+  --neuron-guide: #363E52;
+  --neuron-dendrite-fill: #47526E;
+  --neuron-dendrite-stroke: #3B445C;
+  --neuron-dendrite-root: #525E7C;
+  --neuron-branch: #7080AD;
+  --neuron-branch-active: #A6B4F5;
+  --neuron-tip-fill: #8496DA;
+  --neuron-tip-stroke: #A6B4F5;
+  --neuron-tip-active: #C3CCFF;
+  --neuron-tip-halo: #3A476E;
+  --neuron-soma-stroke: #7687B8;
+  --neuron-soma-0: #D8DFF8;
+  --neuron-soma-1: #9AAAE6;
+  --neuron-soma-2: #6273A8;
+  --neuron-soma-3: #364166;
+  --neuron-cell-0: #B5C2F0;
+  --neuron-cell-1: #5E6E9E;
+  --neuron-pill-bg: #1A1D24;
+  --neuron-pill-border: #303542;
+  --neuron-pill-hover-bg: #252D45;
+  --neuron-pill-hover-border: #A6B4F5;
+}
+
+@media print {
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --color-background: #FFFFFF;
+    --color-primary: #245C47;
+    --color-surface: #F4F6F4;
+    --color-surface-elevated: #F4F6F4;
+    --color-surface-hover: #F4F6F4;
+    --color-card: #FFFFFF;
+    --color-media-frame: #F4F6F4;
+    --color-text: #172923;
+    --color-secondary: #52635B;
+    --color-muted: #52635B;
+    --color-border: #D9E2D8;
+    --color-border-strong: #D9E2D8;
+    --color-button-solid-bg: #245C47;
+    --color-button-solid-text: #FFFFFF;
+  }
 }

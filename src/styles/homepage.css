@@ -26,7 +26,7 @@
   z-index: -1;
   inset: 6% 5% 3% -5%;
   border-radius: 49% 51% 46% 54% / 57% 43% 57% 43%;
-  background: #dce8da;
+  background: var(--portrait-backdrop);
   transform: rotate(-12deg);
   content: '';
 }
@@ -48,8 +48,8 @@
   display: grid;
   overflow: hidden;
   place-items: center;
-  border: 1px solid #bacfbf;
-  background: linear-gradient(145deg, #edf2e9, #c4d8c6);
+  border: 1px solid var(--portrait-placeholder-border);
+  background: linear-gradient(145deg, var(--portrait-placeholder-start), var(--portrait-placeholder-end));
   color: var(--color-primary);
 }
 
@@ -57,7 +57,7 @@
 .portrait-placeholder::after {
   position: absolute;
   inset: 9% -11% 12%;
-  border: 1px solid #a5beab;
+  border: 1px solid var(--portrait-placeholder-ring);
   border-radius: 50%;
   transform: rotate(-30deg);
   content: '';
@@ -123,7 +123,8 @@
 }
 
 .home-actions .button--solid:hover {
-  background: #1b4938;
+  border-color: var(--color-button-solid-home-hover);
+  background: var(--color-button-solid-home-hover);
 }
 
 .home-contours {
@@ -137,13 +138,13 @@
 
 .home-contours path {
   fill: none;
-  stroke: #c2d3c6;
+  stroke: var(--contour-stroke);
   stroke-width: 0.75;
 }
 
 .home-contours path:first-child {
-  fill: #e6eee4;
-  fill-opacity: 0.68;
+  fill: var(--contour-fill);
+  fill-opacity: var(--contour-fill-opacity);
 }
 
 .neuron {
@@ -162,14 +163,14 @@
 
 .neuron-guide {
   fill: none;
-  stroke: #a8c6b3;
+  stroke: var(--neuron-guide);
   stroke-width: 1;
   stroke-dasharray: 1.3 6;
 }
 
 .neuron-dendrites {
-  fill: #c2d6c7;
-  stroke: #adc8b8;
+  fill: var(--neuron-dendrite-fill);
+  stroke: var(--neuron-dendrite-stroke);
   stroke-width: 0.85;
   stroke-linecap: round;
 }
@@ -179,32 +180,39 @@
 }
 
 .neuron-dendrites .dendrite-root {
-  stroke: #94b7a5;
+  stroke: var(--neuron-dendrite-root);
   stroke-width: 1.65;
 }
 
 .neuron-branch path {
-  fill: #58977e;
+  fill: var(--neuron-branch);
   transition: fill var(--duration-normal);
 }
 
 .neuron-tip {
-  fill: #6ba988;
-  stroke: #3b7d60;
+  fill: var(--neuron-tip-fill);
+  stroke: var(--neuron-tip-stroke);
   stroke-width: 1.2;
-  transition: fill var(--duration-normal);
+  transition: fill var(--duration-normal), stroke var(--duration-normal);
 }
 
 .neuron-tip-halo {
-  fill: #aecdb4;
+  fill: var(--neuron-tip-halo);
   opacity: 0;
   transition: opacity var(--duration-normal);
 }
 
 .neuron-soma {
-  stroke: #74a48d;
+  stroke: var(--neuron-soma-stroke);
   stroke-width: 0.75;
 }
+
+.neuron-soma-stop-0 { stop-color: var(--neuron-soma-0); }
+.neuron-soma-stop-1 { stop-color: var(--neuron-soma-1); }
+.neuron-soma-stop-2 { stop-color: var(--neuron-soma-2); }
+.neuron-soma-stop-3 { stop-color: var(--neuron-soma-3); }
+.neuron-cell-stop-0 { stop-color: var(--neuron-cell-0); }
+.neuron-cell-stop-1 { stop-color: var(--neuron-cell-1); }
 
 .neuron-cell-detail {
   fill: none;
@@ -249,9 +257,9 @@
   justify-content: center;
   gap: clamp(0.375rem, 1.15vw, 1rem);
   padding: clamp(0.4rem, 1vw, 0.85rem);
-  border: 1px solid #becfc2;
+  border: 1px solid var(--neuron-pill-border);
   border-radius: 2rem;
-  background: #eff3eb;
+  background: var(--neuron-pill-bg);
   color: var(--color-text);
   line-height: 1.25;
   text-decoration: none;
@@ -276,8 +284,8 @@
 }
 
 .neuron-link:is(:hover, :focus-visible) {
-  border-color: var(--color-primary);
-  background: #dceadd;
+  border-color: var(--neuron-pill-hover-border);
+  background: var(--neuron-pill-hover-bg);
 }
 
 .neuron:has([data-domain='ai-ml'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='ai-ml'],
@@ -285,8 +293,8 @@
 .neuron:has([data-domain='software'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='software'],
 .neuron:has([data-domain='robotics'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='robotics'],
 .neuron:has([data-domain='research'] a:is(:hover, :focus-visible)) .neuron-branch[data-domain='research'] {
-  & path { fill: var(--color-primary); }
-  & .neuron-tip { fill: var(--color-primary); }
+  & path { fill: var(--neuron-branch-active); }
+  & .neuron-tip { fill: var(--neuron-tip-active); }
   & .neuron-tip-halo { opacity: 0.82; }
 }
 
