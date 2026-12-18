@@ -187,8 +187,8 @@ button {
   list-style: none;
 }
 
-.nav-list {
-  gap: clamp(var(--space-4), 2vw, var(--space-6));
+.desktop-nav .nav-list {
+  gap: clamp(var(--space-3), 1.65vw, var(--space-6));
 }
 
 .nav-link {

@@ -22,18 +22,19 @@ export function ResearchPage() {
   const suggested = papers.filter(({ status }) => status === 'suggested')
 
   return (
-    <EditorialPage title="Questions worth exploring." introduction="Projects in computational biology and medical imaging, with suggested papers on the methods behind them.">
+    <EditorialPage title="Questions worth exploring." introduction="Projects in computational biology and medical imaging, with references on the methods behind them.">
       <div className="editorial-reading">
         <section className="editorial-section">
           <h2>Research and experiments</h2>
-          {researchProjects.map(({ slug, title, text }) => (
+          {researchProjects.map(({ slug, title, text, caveat }) => (
             <article key={slug} className="editorial-entry">
               <h3><Link className="text-link" to={`/projects/${slug}`}>{title}</Link></h3>
               <p>{text}</p>
+              <p>{caveat}</p>
             </article>
           ))}
         </section>
-        {[{ title: 'Reading library', papers: reading }, { title: 'Suggested reading', papers: suggested }].filter((group) => group.papers.length).map((group) => (
+        {[{ title: 'Reading library', papers: reading }, { title: 'Research references', papers: suggested }].filter((group) => group.papers.length).map((group) => (
           <section className="editorial-section" key={group.title}>
             <h2>{group.title}</h2>
             {group.papers.map((paper) => (
@@ -62,12 +63,14 @@ export function PaperPage() {
           <h2>Bibliography</h2>
           <p>{paper.authors}</p>
           <p>{paper.venue} · {paper.year}</p>
-          <p>{readingLabels[paper.status]}{paper.readDate && ` · ${paper.readDate}`}</p>
+          {paper.status !== 'suggested' && (
+            <p>{readingLabels[paper.status]}{paper.readDate && ` · ${paper.readDate}`}</p>
+          )}
           <div className="editorial-actions">
             <a className="button button--solid" href={paper.url} target="_blank" rel="noopener noreferrer">Original paper <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </section>
-        {[['Methodology', paper.methodology], ['Findings', paper.findings], ['Limitations', paper.limitations], ['Notes', paper.notes]].filter(([, value]) => value).map(([title, value]) => (
+        {[['Methodology', paper.methodology], ['Findings', paper.findings], ['Limitations', paper.limitations], ['Reading notes', paper.notes]].filter(([, value]) => value).map(([title, value]) => (
           <section className="editorial-section" key={title}><h2>{title}</h2><p>{value}</p></section>
         ))}
         {paper.projectSlug && (

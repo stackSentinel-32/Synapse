@@ -1,7 +1,7 @@
 export type ReadingStatus = 'suggested' | 'to-read' | 'reading' | 'completed'
 
 export const readingLabels: Record<ReadingStatus, string> = {
-  suggested: 'Suggested reading',
+  suggested: 'Research reference',
   'to-read': 'To read',
   reading: 'Currently reading',
   completed: 'Completed',
@@ -26,9 +26,24 @@ export interface Paper {
 }
 
 export const researchProjects = [
-  { slug: 'lncsignal-ad', title: 'lncSignal-AD', text: 'Compares RNA expression in Alzheimer’s disease using blood and postmortem brain tissue. The blood results fell short of the replication target, and the prediction model still needs testing on independent data.' },
-  { slug: 'variantscout', title: 'VariantScout', text: 'Compares sequence conservation, protein language models, and structural features by holding out entire proteins. The rankings still need testing in new lab experiments.' },
-  { slug: 'deepmedalign', title: 'DeepMedAlign', text: 'Uses traditional and learned methods to align CT and MRI scans. The experiments measure brain-mask alignment across different groups of scans.' },
+  {
+    slug: 'lncsignal-ad',
+    title: 'lncSignal-AD',
+    text: 'Which long non-coding RNAs show different expression in Alzheimer’s disease? The project analyzed blood samples and postmortem brain tissue. In the brain dataset, 1,067 of 2,157 tested lncRNAs were significant at a 5% false discovery rate.',
+    caveat: 'The blood replication fell short of its planned threshold. The blood prediction model still needs validation on independent data collected with a compatible assay.',
+  },
+  {
+    slug: 'variantscout',
+    title: 'VariantScout',
+    text: 'Can sequence conservation, ESM-2, and structural context help rank single amino-acid substitutions? VariantScout ranked candidates and compared them with existing ProteinGym measurements, holding out entire proteins during evaluation.',
+    caveat: 'The evaluation used existing assays. The rankings still need testing in new laboratory experiments.',
+  },
+  {
+    slug: 'deepmedalign',
+    title: 'DeepMedAlign',
+    text: 'CT and MRI scans of the same subject can be misaligned. DeepMedAlign compared classical registration methods with a 3D network that estimates how to warp the CT volume toward the MRI.',
+    caveat: 'The experiments measure brain-mask alignment across different groups of scans. Clinical performance remains untested.',
+  },
 ] as const
 
 export const papers: readonly Paper[] = [

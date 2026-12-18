@@ -5,7 +5,7 @@ import { events } from '../content/events'
 
 export function HackathonsPage() {
   return (
-    <EditorialPage title="Building under constraints." introduction="Hackathons I’ve participated in, the projects I worked on, and where I placed.">
+    <EditorialPage title="Hackathons and competitions" introduction="Projects I built with teammates, challenges I took on, and how we placed.">
       <section className="editorial-section editorial-reading" aria-labelledby="events-heading">
         <h2 id="events-heading">Competitions</h2>
         {events.map((event) => (

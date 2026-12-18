@@ -1,4 +1,5 @@
-import { ArrowUpRight, Download, Mail } from 'lucide-react'
+import { ArrowUpRight, Copy, Download, Mail } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { EditorialPage } from '../components/layout/EditorialPage'
 import { profile, resumeDocuments } from '../content/profile'
@@ -76,12 +77,18 @@ export function ResumePage() {
                 <h3>{document.title}</h3>
                 <p>{document.description}{document.size && ` · PDF, ${document.size}`}</p>
                 <div className="editorial-actions">
-                  {document.viewHref && (
-                    <a className="button button--solid" href={document.viewHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} on Google Drive`}>View on Google Drive <ArrowUpRight size={16} aria-hidden="true" /></a>
-                  )}
-                  <a className={document.viewHref ? 'button' : 'button button--solid'} href={document.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} PDF`}>View PDF <ArrowUpRight size={16} aria-hidden="true" /></a>
-                  <a className="button" href={document.href} download aria-label={`Download ${document.title} PDF`}>Download <Download size={16} aria-hidden="true" /></a>
+                  <a className="button button--solid" href={document.href} target="_blank" rel="noopener noreferrer">
+                    View résumé <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                  <a className="button" href={document.href} download>
+                    Download PDF <Download size={16} aria-hidden="true" />
+                  </a>
                 </div>
+                {document.viewHref && (
+                  <a className="text-link editorial-secondary-link" href={document.viewHref} target="_blank" rel="noopener noreferrer">
+                    View on Google Drive <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
               </div>
             ))}
           </section>
@@ -106,14 +113,54 @@ export function ResumePage() {
 }
 
 export function ContactPage() {
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle')
+  const manualEmail = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (copyStatus === 'manual') {
+      manualEmail.current?.focus()
+      manualEmail.current?.select()
+    }
+  }, [copyStatus])
+
+  async function copyEmail() {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(contactEmail)
+        setCopyStatus('copied')
+        return
+      }
+    } catch {
+      // Some browsers block clipboard access, so offer manual selection.
+    }
+
+    if (copyStatus === 'manual') {
+      manualEmail.current?.focus()
+      manualEmail.current?.select()
+    }
+    setCopyStatus('manual')
+  }
+
   return (
     <EditorialPage title="Get in touch." introduction={profile.opportunities}>
       <div className="editorial-reading">
         <section className="editorial-section">
           <h2>Email</h2>
-          <a className="button button--solid contact-email" href={`mailto:${contactEmail}`}>
-            <Mail size={17} aria-hidden="true" /> {contactEmail}
-          </a>
+          <div className="contact-actions">
+            <a className="button button--solid contact-email" href={`mailto:${contactEmail}`}>
+              <Mail size={17} aria-hidden="true" /> {contactEmail}
+            </a>
+            <button className="button" type="button" onClick={copyEmail}>
+              <Copy size={16} aria-hidden="true" /> Copy email
+            </button>
+          </div>
+          <p className="contact-copy-status" role="status">
+            {copyStatus === 'copied' && 'Email copied.'}
+            {copyStatus === 'manual' && 'The email address is selected. Copy it using your device’s copy command.'}
+          </p>
+          {copyStatus === 'manual' && (
+            <input className="contact-copy-field" ref={manualEmail} type="text" value={contactEmail} readOnly aria-label="Email address to copy" />
+          )}
         </section>
         <section className="editorial-section">
           <h2>Elsewhere</h2>

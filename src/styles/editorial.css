@@ -80,6 +80,29 @@
   min-block-size: 2.75rem;
   font-weight: 600;
 }
+.editorial-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 2.75rem;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.contact-copy-status:not(:empty) { margin-block-start: var(--space-2); }
+.contact-copy-field {
+  inline-size: min(100%, 24rem);
+  min-block-size: 2.75rem;
+  margin-block-start: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
 .contact-email { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .contact-email svg { flex: none; }
 @media (max-width: 42rem) {
@@ -92,4 +115,4 @@
 .editorial-figure { margin: var(--space-4) 0 0; }
 .editorial-figure img { border: 1px solid var(--color-border); border-radius: var(--radius-control); }
 .editorial-figure figcaption { margin-block-start: var(--space-2); color: var(--color-secondary); font-size: var(--text-small); }
- .editorial-note-meta { margin-block-start: var(--space-5); }
+.editorial-note-meta { margin-block-start: var(--space-5); }

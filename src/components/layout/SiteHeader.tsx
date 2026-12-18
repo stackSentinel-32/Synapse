@@ -1,4 +1,4 @@
-import { Download, Menu, X } from 'lucide-react'
+import { FileText, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
@@ -11,9 +11,8 @@ const navigation = [
   { to: '/hackathons', label: 'Hackathons' },
   { to: '/research', label: 'Research' },
   { to: '/blog', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
 ]
-
-const mobileNavigation = [...navigation, { to: '/contact', label: 'Contact' }]
 
 export function SiteHeader() {
   const { key } = useLocation()
@@ -66,7 +65,7 @@ export function SiteHeader() {
         </nav>
         <div className="header-actions">
           <NavLink className="button" to="/resume">
-            <Download aria-hidden="true" size={16} />
+            <FileText aria-hidden="true" size={16} />
             Résumé
           </NavLink>
           <button
@@ -85,7 +84,7 @@ export function SiteHeader() {
       <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile" hidden={!menuOpen}>
         <PageContainer>
           <ul className="nav-list">
-            {mobileNavigation.map(({ to, label }) => (
+            {navigation.map(({ to, label }) => (
               <li key={to}>
                 <NavLink
                   className="nav-link"

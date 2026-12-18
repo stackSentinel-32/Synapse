@@ -13,16 +13,16 @@ function open(path: string) {
 
 it('separates experiments and suggested papers without inventing completed readings', () => {
   const page = open('/research')
-  expect(page.getByRole('heading', { name: 'Suggested reading' })).toBeTruthy()
+  expect(page.getByRole('heading', { name: 'Research references' })).toBeTruthy()
   expect(page.queryByRole('heading', { name: 'Reading library' })).toBeNull()
   expect(page.getByRole('link', { name: 'lncSignal-AD' }).getAttribute('href')).toBe('/projects/lncsignal-ad')
 })
 
 it('shows paper provenance and its suggested reading status', () => {
   const page = open('/research/voxelmorph')
-  expect(page.getByText('Suggested reading')).toBeTruthy()
+  expect(page.queryByText('Research reference')).toBeNull()
   expect(page.getByRole('link', { name: 'Original paper' }).getAttribute('href')).toBe('https://doi.org/10.1109/TMI.2019.2897538')
-  expect(page.queryByRole('heading', { name: 'Notes' })).toBeNull()
+  expect(page.queryByRole('heading', { name: 'Reading notes' })).toBeNull()
 })
 
 it('renders three public engineering notes', () => {

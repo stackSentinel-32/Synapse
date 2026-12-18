@@ -28,9 +28,10 @@ describe('Portfolio routing', () => {
     ['Home', 'Piyush Madheshiya'],
     ['About', 'About me.'],
     ['Projects', "Things I've built."],
-    ['Hackathons', 'Building under constraints.'],
+    ['Hackathons', 'Hackathons and competitions'],
     ['Research', 'Questions worth exploring.'],
     ['Blog', 'Notes from the process.'],
+    ['Contact', 'Get in touch.'],
   ])('navigates to %s from the primary navigation', async (label, heading) => {
     renderAt('/missing')
     const user = userEvent.setup()
