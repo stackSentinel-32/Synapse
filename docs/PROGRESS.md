@@ -130,11 +130,11 @@ TypeScript, 35 focused tests, and the production build passed. Chrome verified t
 
 ## Stage 09 — Release prepared
 
-The static release is configured for Vercel Hobby with Cloudflare Pages Free as a fallback. Use a personal account, main, npm ci, npm run build, and dist. Preview builds use noindex. The public hostname is confirmed only after the provider serves the production deployment.
+The static release is configured for Vercel Hobby with Cloudflare Pages Free as a fallback. Use a personal account, main, npm ci, npm run build, and dist. Preview builds use noindex. The production hostname was subsequently confirmed as [piyush-synapse.vercel.app](https://piyush-synapse.vercel.app/).
 
 Publication uses a clean copy of the validated history that excludes the local design-reference image and uses the GitHub no-reply identity. The original workspace history and the original design file are retained locally.
 
-The sanitized main branch was pushed to the private stackSentinel-32/Synapse repository. The remote ref matched the local commit. Vercel and Cloudflare both presented sign-in screens, so no public URL has been verified. The build remains ready to import into a personal Vercel Hobby project.
+The history prepared for publication was pushed to GitHub. The repository is now [stackSentinel-32/portfolio.dev](https://github.com/stackSentinel-32/portfolio.dev) and connected to the existing Vercel project.
 
 ## Public résumé update
 
@@ -194,3 +194,12 @@ Removed Campus involvement from About and the shared footer tagline. Added Adobe
 - Research summaries now lead with the question and methods, then give the limitations. The paper list is labeled Research references. The papers file and confirmed reading notes were unavailable. Expanded the three existing technical articles without adding publication dates.
 - Added Contact to desktop navigation and switched the header Résumé control to a document icon. The résumé opens and downloads the hosted PDF. The Drive copy remains a secondary link. Contact includes Copy email with spoken status and a selected address for manual copying when clipboard access is blocked.
 - TypeScript, ESLint, all 90 tests, and the production build passed. Chrome checked header layout at 360, 390, 896, 897, 1024, and 1440 px, opened the PDF and downloaded a byte-identical copy, exercised both clipboard paths, and checked the mobile menu, six event entries, research and blog routes, draft visibility, and all 12 project routes. Desktop and mobile screenshots are in the ignored artifacts/stage-12 folder.
+
+
+## Stage 13 — Production audit
+
+- Verified the production hostname and the GitHub repository identity. The deployment uses the existing Vercel project connected to main. [Live site](https://piyush-synapse.vercel.app/) · [Repository](https://github.com/stackSentinel-32/portfolio.dev)
+- Audited initial HTML for 26 public routes. Published pages carry production canonicals and sharing metadata. The home page includes Person structured data and preloads its portrait. The custom 404 supplies noindex metadata for missing URLs. Preview builds emit noindex metadata and an empty sitemap.
+- Checked the hosted résumé against the approved public copy and removed the separate legacy Drive link because it exposed additional contact details. Checked image metadata, release files, attribution, and the ignored owner-input directory. npm reported zero production dependency vulnerabilities.
+- A clean install, TypeScript, ESLint, all 91 tests, and the production build passed. Chrome checked responsive layout between 320 and 1920 px, all 12 case studies, mobile navigation, filters, direct refreshes, the PDF, clipboard behavior, and unpublished routes. The axe scan found zero WCAG 2.0 and 2.1 A/AA violations on 11 sampled pages. Reports and screenshots are in the ignored artifacts/stage-13 directory.
+- The final local mobile Lighthouse run scored 100 in Performance, Accessibility, Best Practices, and SEO. It measured 1.52 s LCP, 0.0005 CLS, and 243 KB of transfer. The earlier baseline measured 0.76 s LCP, 0.0005 CLS, and 239 KB. Both Stage 13 runs are saved with the screenshots.

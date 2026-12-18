@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
-import { metadataFor } from '../../content/siteMetadata'
+import { metadataFor, personData, sharingImage } from '../../content/siteMetadata'
 
 function setMeta(name: string, value: string, attribute = 'name') {
   const selector = `meta[${attribute}="${name}"]`
@@ -18,6 +18,7 @@ export function PageMetadata() {
     const page = metadataFor(pathname)
     const origin = document.querySelector<HTMLMetaElement>('meta[name="synapse-origin"]')?.content
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    const person = document.getElementById('synapse-person')
     document.title = page.title
     setMeta('description', page.description)
     setMeta('robots', origin && page.indexable ? 'index, follow' : 'noindex, follow')
@@ -32,9 +33,23 @@ export function PageMetadata() {
       link.href = origin + page.path
       if (!canonical) document.head.append(link)
       setMeta('og:url', link.href, 'property')
+      setMeta('og:image', origin + sharingImage, 'property')
+      setMeta('og:image:alt', 'Synapse · Portfolio of Piyush Madheshiya', 'property')
+      setMeta('twitter:image', origin + sharingImage)
     } else {
       canonical?.remove()
-      document.querySelector('meta[property="og:url"]')?.remove()
+      document.querySelectorAll('meta[property="og:url"], meta[property="og:image"], meta[property="og:image:alt"], meta[name="twitter:image"]')
+        .forEach((meta) => meta.remove())
+    }
+
+    if (origin && page.path === '/') {
+      const script = person ?? document.createElement('script')
+      script.id = 'synapse-person'
+      script.setAttribute('type', 'application/ld+json')
+      script.textContent = JSON.stringify(personData(origin))
+      if (!person) document.head.append(script)
+    } else {
+      person?.remove()
     }
 
     if (previousPath.current !== pathname) {

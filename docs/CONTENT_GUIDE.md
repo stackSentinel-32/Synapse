@@ -17,6 +17,6 @@ Keep private references in `_owner_inputs/`, outside `public/`. Confirm `git ls-
 
 ## Deploy updates
 
-Push a validated change to production branch `main`. In Vercel use a personal Hobby project, Vite preset, `npm ci`, `npm run build`, and output `dist`. Enable Vercel system environment variables so the build can read the confirmed production hostname. If necessary, set a build-only `SITE_URL` to the confirmed HTTPS origin. The site needs no runtime secrets.
+The GitHub repository is `stackSentinel-32/portfolio.dev`. Production is served by the `piyush-synapse` Vercel Hobby project, which builds `main` with `npm ci`, `npm run build`, and output `dist`. [Live site](https://piyush-synapse.vercel.app/) · [Repository](https://github.com/stackSentinel-32/portfolio.dev)
 
-For Cloudflare Pages Free, use the same Git branch, commands, and output directory. Set `SITE_URL` to the production Pages origin if the automatically supplied deployment URL differs. For manual uploads, upload only `dist`. After release, check canonical tags, sitemap, primary routes, nested refreshes, and public asset URLs.
+Push a topic branch and review the preview for that commit. After merging into `main`, verify the public site, direct case-study URLs, canonical tags, sitemap, and PDF. Published routes have their own HTML files. Unknown routes use the 404 page. Production uses the provider’s production hostname or an explicitly configured `SITE_URL`. Preview builds suppress indexing.

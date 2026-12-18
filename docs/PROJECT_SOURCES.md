@@ -46,3 +46,10 @@ The LifeCheck AI cover illustrates the documented regional monitoring, groundwat
 | Crop Yield Prediction | [Streamlit demo](https://cropyeild-t5vtrk7vu3dsdq7luzt6sb.streamlit.app/) | Streamlit displayed its sleep screen. |
 
 The Live demo action appears for the two usable applications. MediGuide documents a [local walkthrough](https://github.com/stackSentinel-32/MediGuide#readme). The Chrome checks left external service state as found.
+
+
+## Stage 13 external links — 18 December 2026
+
+All 11 project GitHub repositories and the linked HawkEye repository resolved. The Nexvanta inventory ledger loaded in Chrome. LifeCheck AI served the groundwater dashboard and retained the slower-loading caveat from Stage 11. The portfolio’s approved PDF and published Flipkart certificate excerpt were served with their expected file types. The existing email action uses the approved mailto address.
+
+Instagram, GitHub, X, Kaggle, CodeChef, the ProteinGym paper, and the retrieval-augmented generation paper resolved. Crossref confirmed the VoxelMorph DOI record while IEEE limited automated content access. LinkedIn and Codeforces blocked the automated requests. Their existing links remain available for manual use.

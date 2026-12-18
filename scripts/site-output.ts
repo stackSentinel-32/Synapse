@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import type { Plugin } from 'vite'
+import { profile } from '../src/content/profile.ts'
 import { metadataFor, personData, publicPages, sharingImage, siteName } from '../src/content/siteMetadata.ts'
 
 export function resolveSiteOrigin(env: NodeJS.ProcessEnv) {
@@ -36,18 +37,21 @@ export function renderMetadata(path: string, origin?: string) {
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
   ]
+  if (page.path === '/') {
+    head.push(`<link rel="preload" as="image" href="${escape(profile.portrait.src)}" fetchpriority="high" />`)
+  }
+  if (origin) head.push(`<meta name="synapse-origin" content="${escape(origin)}" />`)
   if (origin && page.indexable) {
     const canonical = escape(origin + page.path)
     const image = escape(origin + sharingImage)
     head.push(
-      `<meta name="synapse-origin" content="${escape(origin)}" />`,
       `<link rel="canonical" href="${canonical}" />`,
       `<meta property="og:url" content="${canonical}" />`,
       `<meta property="og:image" content="${image}" />`,
       '<meta property="og:image:alt" content="Synapse · Portfolio of Piyush Madheshiya" />',
       `<meta name="twitter:image" content="${image}" />`,
     )
-    if (page.path === '/') head.push(`<script type="application/ld+json">${JSON.stringify(personData(origin)).replaceAll('<', '\\u003c')}</script>`)
+    if (page.path === '/') head.push(`<script id="synapse-person" type="application/ld+json">${JSON.stringify(personData(origin)).replaceAll('<', '\\u003c')}</script>`)
   }
   return head.join('\n    ')
 }
@@ -71,6 +75,7 @@ export function siteOutput(): Plugin {
         await mkdir(dirname(target), { recursive: true })
         await writeFile(target, html.replace(/<title>[^<]*<\/title>/, () => renderMetadata(path, origin)))
       }))
+      await writeFile(resolve(output, '404.html'), html.replace(/<title>[^<]*<\/title>/, () => renderMetadata('/404', origin)))
       const urls = origin ? routes.map((path) => `  <url><loc>${escape(origin + path)}</loc></url>`).join('\n') : ''
       await writeFile(resolve(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
       await writeFile(resolve(output, 'robots.txt'), origin

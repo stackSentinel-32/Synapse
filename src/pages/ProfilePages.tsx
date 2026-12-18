@@ -84,11 +84,6 @@ export function ResumePage() {
                     Download PDF <Download size={16} aria-hidden="true" />
                   </a>
                 </div>
-                {document.viewHref && (
-                  <a className="text-link editorial-secondary-link" href={document.viewHref} target="_blank" rel="noopener noreferrer">
-                    View on Google Drive <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                )}
               </div>
             ))}
           </section>

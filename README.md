@@ -17,8 +17,8 @@ Open [localhost:5173](http://localhost:5173). Run `npm run typecheck`, `npm run 
 
 Edit the typed records in `src/content/`. [Content guide](docs/CONTENT_GUIDE.md) · [Project sources](docs/PROJECT_SOURCES.md) · [Progress](docs/PROGRESS.md)
 
-## Free hosting
+## Deployment
 
-The validated production branch is published to the [private GitHub repository](https://github.com/stackSentinel-32/Synapse). Public deployment awaits hosting sign-in.
+SYNAPSE runs on the existing Vercel Hobby project. The production branch is `main`. [Live site](https://piyush-synapse.vercel.app/) · [GitHub repository](https://github.com/stackSentinel-32/portfolio.dev)
 
-Use Vercel Hobby with a personal account, Vite preset, and production branch `main`. The [configuration](vercel.json) specifies a clean install, the static build, output and deep-link handling. Cloudflare Pages Free supports the same output with its SPA fallback. The build emits route-specific HTML metadata and a sitemap when given a confirmed production origin. Preview builds suppress indexing. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
+For updates, run the checks above, push a topic branch, and review its Vercel preview. Merge into `main` when ready, then verify the public deployment. The build emits route-specific HTML, a sitemap, and a custom 404. Vercel previews use noindex. [Content and release guide](docs/CONTENT_GUIDE.md)

@@ -12,7 +12,7 @@ const pages = [
   { path: '/about', title: 'About', description: 'Education, experience, and research interests of Piyush Madheshiya.' },
   { path: '/projects', title: 'Projects', description: 'Search twelve engineering case studies in AI, software, computational biology, and robotics.' },
   { path: '/hackathons', title: 'Hackathons and achievements', description: 'Hackathon projects and competition results, including Flipkart GRiD 8.0 National Semi-Finalist.' },
-  { path: '/research', title: 'Research notebook', description: 'Experiments in computational biology and medical imaging, with a suggested reading library.' },
+  { path: '/research', title: 'Research notebook', description: 'Experiments in computational biology and medical imaging, with research references.' },
   { path: '/blog', title: 'Engineering notes', description: 'Short notes on model evaluation, inventory planning, and document retrieval.' },
   { path: '/resume', title: 'Résumé', description: 'Education, research experience, technical skills, and downloadable résumé.' },
   { path: '/contact', title: 'Contact', description: 'Public contact details and profiles for Piyush Madheshiya.' },
